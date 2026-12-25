@@ -1,0 +1,12 @@
+[
+ {"id":"a01","name":"Print cost A4 / A3 / A2","value":"£6.00 / £9.00 / £13.00","status":"unverified","basis":"Scaled from a third-party review listing a Prodigi A3 art print at $14.00 (s14). Supplier price lists sit behind a free login that needs account creation.","risk":"If real costs are 30% higher, A3 contribution falls from about £15.80 to about £13.10."},
+ {"id":"a02","name":"Supplier UK postage per parcel","value":"£4.50","status":"unverified","basis":"Estimate; no GBP figure found in research.","risk":"Directly reduces margin on every physical order."},
+ {"id":"a03","name":"Card processing","value":"1.5% + 20p","status":"verified","basis":"Stripe UK pricing page for standard UK cards (s22). Premium and non-UK cards cost more."},
+ {"id":"a04","name":"Site conversion rate","value":"1.0% (cautious) / 1.5% (base) / 3.0% (niche best case)","status":"benchmark, not measured","basis":"UK medians 1.5–1.85%; home décor 1.24–1.9%; niche stores 3–5% (s25, s26). Organic social converts near 0.7% (s43).","risk":"A new store with no reviews will likely start below the cautious case."},
+ {"id":"a05","name":"Order mix","value":"70% physical (mostly A3), 30% digital","status":"guess","basis":"No data. To be replaced by experiment e04."},
+ {"id":"a06","name":"Hosting, database, fonts, analytics","value":"£0","status":"verified for stated limits","basis":"Cloudflare free plan limits (s33, s34); self-hosted open-licence fonts; own analytics."},
+ {"id":"a07","name":"Domain name","value":"£0 using a free *.pages.dev address","status":"verified","basis":"Custom domain costs about £10/year and is not included. A free subdomain looks less trustworthy and may reduce conversion."},
+ {"id":"a08","name":"ICO data protection fee","value":"£52/year may be payable","status":"unresolved","basis":"Tier 1 fee is £52 (s42). Whether an exemption applies must be checked by the owner with the ICO self-assessment tool before taking live orders. This is a real cost that the £0 rule cannot remove if it applies."},
+ {"id":"a09","name":"VAT","value":"Not registered","status":"owner to confirm","basis":"Assumes turnover below the UK registration threshold. Prices are shown with no VAT added."},
+ {"id":"a10","name":"Elevation data licence","value":"Open with attribution","status":"partly verified","basis":"Tiles are on the AWS Open Data registry (s40) with attribution rules (s41). Upstream source licences for UK coverage must be read in full before commercial sale (task t05)."}
+]

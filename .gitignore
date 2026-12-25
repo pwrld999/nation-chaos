@@ -5,3 +5,4 @@ data/*.sqlite*
 .dev.vars
 *.log
 tests/e2e/shots/
+shared/*.gen.mjs

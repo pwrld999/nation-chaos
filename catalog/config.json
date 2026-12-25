@@ -1,0 +1,19 @@
+{
+ "brand": {"name":"Trig & Tarn","tagline":"British hills, drawn from the ground up","domain":"https://trigandtarn.pages.dev","email":"hello@trigandtarn.example","locale":"en-GB","currency":"GBP"},
+ "mode": "test",
+ "modeNote": "Preview store. Checkout is in test mode: no payment is taken and nothing will be printed or posted.",
+ "formats": [
+  {"id":"digital","name":"Digital download","detail":"Print-ready file, yours to print at any size up to A2","price":700,"cost":0,"ship":false},
+  {"id":"a4","name":"A4 print","detail":"210 × 297 mm, unframed","price":1800,"cost":600,"ship":true},
+  {"id":"a3","name":"A3 print","detail":"297 × 420 mm, unframed","price":2600,"cost":900,"ship":true},
+  {"id":"a2","name":"A2 print","detail":"420 × 594 mm, unframed","price":3600,"cost":1300,"ship":true}
+ ],
+ "costStatus": "UNVERIFIED estimates. Replace with a live supplier quote before launch (task t03).",
+ "shipping": {"flat":395,"freeOver":4500,"supplierCost":450,"countries":["GB"],"leadTime":"Made to order. Planned dispatch within 5 working days by tracked post — to be confirmed with the print partner before launch."},
+ "fees": {"cardPct":1.5,"cardFixed":20},
+ "defaultFormat": "a3",
+ "personalMax": 60,
+ "colourOrder": ["ink","night","moss","heather","dusk"],
+ "thumbCycle": ["ink","night","moss","ink","dusk","heather"],
+ "paperSpec": "Heavyweight matte fine-art paper (planned specification; confirmed when the print partner is appointed)."
+}

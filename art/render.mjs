@@ -166,12 +166,15 @@ export function renderPoster(peak, grid, opts = {}) {
     + `<style>${css}</style><rect class="tt-bg" width="${W}" height="${H}"/>`
     + `<clipPath id="tt-clip-${peak.slug}-${style}"><rect x="${AX0}" y="${AY0}" width="${AX1 - AX0}" height="${AY1 - AY0}"/></clipPath>`
     + `<g clip-path="url(#tt-clip-${peak.slug}-${style})">${art.body}</g>`
+    + (opts.watermark ? `<g data-tt="wm"><text x="500" y="520" text-anchor="middle" transform="rotate(-24 500 520)" style="font-family:'IBM Plex Mono',monospace;font-size:44px;letter-spacing:.3em;fill:var(--tt-ink);opacity:.13">TRIG &amp; TARN · PREVIEW</text></g>` : '')
     + `<path class="tt-mark" d="M${f1(sx)},${f1(sy - 26)}l9,16h-18z"/>`
     + `<rect class="tt-frame" x="${AX0}" y="${AY0}" width="${AX1 - AX0}" height="${AY1 - AY0}"/><path class="tt-ticks" d="${ticks}"/>`
     + (small ? '' : `<text class="tt-mono tt-soft" x="${AX0}" y="68" font-size="15">TRIG &amp; TARN  ·  SHEET ${sheet}</text>`
       + `<text class="tt-mono tt-soft" x="${AX1}" y="68" text-anchor="end" font-size="15">${view}</text>`
       + `<text class="tt-mono tt-soft" x="${AX0}" y="${AY1 + 38}" font-size="14">0</text><text class="tt-mono tt-soft" x="${AX1}" y="${AY1 + 38}" text-anchor="end" font-size="14">${grid.widthKm} KM</text>`)
-    + `<text class="tt-title" x="${AX0 - 4}" y="1172" font-size="${f1(titleSize)}">${esc(peak.name)}</text>`
+    + (opts.titlePath
+      ? `<path class="tt-title" transform="translate(${AX0 - 2},1172) scale(${f1(Math.min(titleSize, 860000 / opts.titlePath.w) / 10) / 100})" d="${opts.titlePath.d}"/>`
+      : `<text class="tt-title" x="${AX0 - 4}" y="1172" font-size="${f1(titleSize)}">${esc(peak.name)}</text>`)
     + (peak.altName ? `<text class="tt-alt" x="${AX0}" y="1222">${esc(peak.altName)}</text>` : '')
     + `<text class="tt-mono" x="${AX0}" y="1284">${esc(dataRow)}</text>`
     + `<text class="tt-mono tt-soft" x="${AX0}" y="1314">${esc(`${peak.region}, ${peak.country}`.toUpperCase())}</text>`
