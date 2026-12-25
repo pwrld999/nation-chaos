@@ -1,0 +1,2 @@
+Fraunces, Hanken Grotesk and IBM Plex Mono are distributed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Self-hosted latin subsets downloaded from Google Fonts. No requests are made to third-party font servers at runtime.

@@ -1,0 +1,294 @@
+{
+ "generated": "2026-12-25",
+ "note": "DEM is ~20-30 m resolution so summits read low; the summit is snapped to the highest DEM cell within 450 m. flag = DEM >15 m above or >70 m below the listed height, or snapped >400 m.",
+ "report": [
+  {
+   "slug": "ben-nevis",
+   "heightM": 1345,
+   "demMax": 1332,
+   "diff": -13,
+   "offsetM": 100,
+   "flag": "ok"
+  },
+  {
+   "slug": "buachaille-etive-mor",
+   "heightM": 1021,
+   "demMax": 996,
+   "diff": -25,
+   "offsetM": 106,
+   "flag": "ok"
+  },
+  {
+   "slug": "suilven",
+   "heightM": 731,
+   "demMax": 687,
+   "diff": -44,
+   "offsetM": 35,
+   "flag": "ok"
+  },
+  {
+   "slug": "an-teallach",
+   "heightM": 1062,
+   "demMax": 1023,
+   "diff": -39,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "liathach",
+   "heightM": 1055,
+   "demMax": 1018,
+   "diff": -37,
+   "offsetM": 71,
+   "flag": "ok"
+  },
+  {
+   "slug": "ben-lomond",
+   "heightM": 974,
+   "demMax": 934,
+   "diff": -40,
+   "offsetM": 106,
+   "flag": "ok"
+  },
+  {
+   "slug": "schiehallion",
+   "heightM": 1083,
+   "demMax": 1049,
+   "diff": -34,
+   "offsetM": 56,
+   "flag": "ok"
+  },
+  {
+   "slug": "cairn-gorm",
+   "heightM": 1245,
+   "demMax": 1237,
+   "diff": -8,
+   "offsetM": 35,
+   "flag": "ok"
+  },
+  {
+   "slug": "ben-macdui",
+   "heightM": 1309,
+   "demMax": 1307,
+   "diff": -2,
+   "offsetM": 35,
+   "flag": "ok"
+  },
+  {
+   "slug": "sgurr-alasdair",
+   "heightM": 992,
+   "demMax": 915,
+   "diff": -77,
+   "offsetM": 25,
+   "flag": "REVIEW"
+  },
+  {
+   "slug": "the-storr",
+   "heightM": 719,
+   "demMax": 696,
+   "diff": -23,
+   "offsetM": 79,
+   "flag": "ok"
+  },
+  {
+   "slug": "goatfell",
+   "heightM": 874,
+   "demMax": 844,
+   "diff": -30,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "stac-pollaidh",
+   "heightM": 612,
+   "demMax": 550,
+   "diff": -62,
+   "offsetM": 50,
+   "flag": "ok"
+  },
+  {
+   "slug": "ben-lawers",
+   "heightM": 1214,
+   "demMax": 1187,
+   "diff": -27,
+   "offsetM": 56,
+   "flag": "ok"
+  },
+  {
+   "slug": "scafell-pike",
+   "heightM": 978,
+   "demMax": 962,
+   "diff": -16,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "helvellyn",
+   "heightM": 950,
+   "demMax": 946,
+   "diff": -4,
+   "offsetM": 146,
+   "flag": "ok"
+  },
+  {
+   "slug": "skiddaw",
+   "heightM": 931,
+   "demMax": 911,
+   "diff": -20,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "blencathra",
+   "heightM": 868,
+   "demMax": 847,
+   "diff": -21,
+   "offsetM": 56,
+   "flag": "ok"
+  },
+  {
+   "slug": "great-gable",
+   "heightM": 899,
+   "demMax": 878,
+   "diff": -21,
+   "offsetM": 56,
+   "flag": "ok"
+  },
+  {
+   "slug": "catbells",
+   "heightM": 451,
+   "demMax": 443,
+   "diff": -8,
+   "offsetM": 50,
+   "flag": "ok"
+  },
+  {
+   "slug": "old-man-of-coniston",
+   "heightM": 803,
+   "demMax": 780,
+   "diff": -23,
+   "offsetM": 125,
+   "flag": "ok"
+  },
+  {
+   "slug": "ingleborough",
+   "heightM": 724,
+   "demMax": 719,
+   "diff": -5,
+   "offsetM": 56,
+   "flag": "ok"
+  },
+  {
+   "slug": "pen-y-ghent",
+   "heightM": 694,
+   "demMax": 692,
+   "diff": -2,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "whernside",
+   "heightM": 736,
+   "demMax": 727,
+   "diff": -9,
+   "offsetM": 35,
+   "flag": "ok"
+  },
+  {
+   "slug": "kinder-scout",
+   "heightM": 636,
+   "demMax": 635,
+   "diff": -1,
+   "offsetM": 225,
+   "flag": "ok"
+  },
+  {
+   "slug": "mam-tor",
+   "heightM": 517,
+   "demMax": 495,
+   "diff": -22,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "roseberry-topping",
+   "heightM": 320,
+   "demMax": 293,
+   "diff": -27,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "the-cheviot",
+   "heightM": 815,
+   "demMax": 815,
+   "diff": 0,
+   "offsetM": 79,
+   "flag": "ok"
+  },
+  {
+   "slug": "yr-wyddfa",
+   "heightM": 1085,
+   "demMax": 1044,
+   "diff": -41,
+   "offsetM": 35,
+   "flag": "ok"
+  },
+  {
+   "slug": "tryfan",
+   "heightM": 918,
+   "demMax": 861,
+   "diff": -57,
+   "offsetM": 71,
+   "flag": "ok"
+  },
+  {
+   "slug": "glyder-fawr",
+   "heightM": 1001,
+   "demMax": 983,
+   "diff": -18,
+   "offsetM": 71,
+   "flag": "ok"
+  },
+  {
+   "slug": "cadair-idris",
+   "heightM": 893,
+   "demMax": 866,
+   "diff": -27,
+   "offsetM": 50,
+   "flag": "ok"
+  },
+  {
+   "slug": "pen-y-fan",
+   "heightM": 886,
+   "demMax": 860,
+   "diff": -26,
+   "offsetM": 100,
+   "flag": "ok"
+  },
+  {
+   "slug": "cnicht",
+   "heightM": 689,
+   "demMax": 652,
+   "diff": -37,
+   "offsetM": 437,
+   "flag": "REVIEW"
+  },
+  {
+   "slug": "sugar-loaf",
+   "heightM": 596,
+   "demMax": 572,
+   "diff": -24,
+   "offsetM": 25,
+   "flag": "ok"
+  },
+  {
+   "slug": "slieve-donard",
+   "heightM": 850,
+   "demMax": 852,
+   "diff": 2,
+   "offsetM": 35,
+   "flag": "ok"
+  }
+ ]
+}
