@@ -9,12 +9,12 @@
   {
    "name": "Wikipedia page views",
    "ok": false,
-   "detail": "unreachable (ENOTFOUND)"
+   "detail": "unreachable (HTTP 429)"
   },
   {
    "name": "Google Trends UK daily feed",
-   "ok": false,
-   "detail": "unreachable (ENOTFOUND)"
+   "ok": true,
+   "detail": "10 trending terms, 0 candidate matches"
   }
  ],
  "candidates": []

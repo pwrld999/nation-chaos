@@ -24,8 +24,9 @@ The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of
 | Item | Reason |
 |---|---|
 | Push to GitHub | Refused (HTTP 403): the Claude GitHub App cannot write to the repository. Work is committed locally on `claude/gallant-mccarthy-miuwvb`. |
-| Live trend and competitor readings | Wikipedia, Google Trends, Reddit, Etsy and competitor sites are blocked by this environment's network rules. The scripts report "unavailable" rather than guess. |
-| Hill heights verified against an authoritative list | Same network block. Heights were entered from memory and cross-checked against elevation data only. Sgùrr Alasdair and Cnicht are flagged. |
+| Live trend readings | Google Trends UK now works (10 trending terms on 2026-12-25, none about hills). Wikipedia page views are rate-limited for this network (HTTP 429). Behind this proxy, run automation with `NODE_USE_ENV_PROXY=1`. |
+| Live competitor prices | Competitor sites are not on the network allowlist. Prices on file come from search results on 2026-12-25. |
+| Hill heights fully verified | 32 of 36 confirmed by web search against independent sources (`db/verification.json`). Not yet confirmed: Ben Nevis, Liathach, Catbells, Roseberry Topping; Stac Pollaidh is 612 m or 613 m depending on source. Summit positions are checked against elevation data only. |
 | Supplier costs | Estimates only. No supplier account exists. |
 | Tick-list posters (second-ranked idea) | Needs the Database of British and Irish Hills, which could not be downloaded here. |
 | Real photos or footage of a print | No print exists. Not simulated on purpose. |
@@ -53,8 +54,8 @@ npm run weekly                             # refresh every report
 
 Next work that needs no approval, in order:
 
-1. Verify hill heights and positions once Wikipedia or hills-database.co.uk is reachable (t09); fix the two flagged hills.
-2. Run `node automation/trend-scan.mjs` and `node automation/competitor-monitor.mjs` live when the network allows.
+1. Confirm the five remaining hill heights and all summit positions against an OS map (t09).
+2. Re-run `NODE_USE_ENV_PROXY=1 node automation/trend-scan.mjs` weekly; Wikipedia page views may work from another network.
 3. Read the elevation-data licences end to end (t05).
 4. Write the three gift guides listed in `marketing/community-and-seo.md`.
 5. Add region landing pages from the existing filters.
@@ -71,3 +72,4 @@ Next work that needs no approval, in order:
 | Date | What |
 |---|---|
 | 2026-12-25 | Research; brand, artwork pipeline and catalogue; storefront; API and order system; admin dashboard; automation; marketing drafts and assets; tests; docs. Push blocked. |
+| 2026-12-25 | Network opened for Wikipedia, Wikimedia, Google Trends, hill-bagging.co.uk. Live trend scan run. 32 hill heights confirmed by search; Sgùrr Alasdair position corrected. |
