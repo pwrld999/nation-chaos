@@ -22,7 +22,7 @@ ${noindex || test ? '<meta name="robots" content="noindex, nofollow">' : `<link 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${esc(cfg.brand.domain + (image || '/assets/og/home.png'))}">
+<meta property="og:image" content="${esc(cfg.brand.domain + (image || '/assets/og/home.jpg'))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3EEE3">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -209,8 +209,8 @@ export function product(cfg, p, products, inlineSvg) {
 <section aria-labelledby="rel-h"><div class="section-head"><h2 id="rel-h">Nearby on the map</h2><a class="more" href="/prints/?region=${encodeURIComponent(p.region)}">More from ${esc(p.region)}</a></div>
 <div class="grid">${related.map(r => card(r, cfg)).join('')}</div></section>
 <script id="product-data" type="application/json">${JSON.stringify({ slug: p.slug, name: p.name, cw: p.cw })}</script>`;
-  return layout(cfg, { title: `${p.name} print — ridgeline & contour${p.altName ? ` (${p.altName})` : ''}`, desc, path: `/prints/${p.slug}/`, page: 'product', body, wide: true, image: `/assets/og/${p.slug}.png`,
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} print`, description: desc, image: `${cfg.brand.domain}/assets/og/${p.slug}.png`, sku: `TT-${p.slug}`, brand: { '@type': 'Brand', name: cfg.brand.name }, category: 'Posters, Prints & Visual Artwork',
+  return layout(cfg, { title: `${p.name} print — ridgeline & contour${p.altName ? ` (${p.altName})` : ''}`, desc, path: `/prints/${p.slug}/`, page: 'product', body, wide: true, image: `/assets/og/${p.slug}.jpg`,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} print`, description: desc, image: `${cfg.brand.domain}/assets/og/${p.slug}.jpg`, sku: `TT-${p.slug}`, brand: { '@type': 'Brand', name: cfg.brand.name }, category: 'Posters, Prints & Visual Artwork',
       offers: { '@type': 'AggregateOffer', priceCurrency: 'GBP', lowPrice: (low / 100).toFixed(2), highPrice: (high / 100).toFixed(2), offerCount: cfg.formats.length, availability: 'https://schema.org/' + (cfg.mode === 'live' ? 'InStock' : 'PreOrder'), url: `${cfg.brand.domain}/prints/${p.slug}/` } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Prints', item: cfg.brand.domain + '/prints/' }, { '@type': 'ListItem', position: 2, name: p.name, item: `${cfg.brand.domain}/prints/${p.slug}/` }] }] });
 }

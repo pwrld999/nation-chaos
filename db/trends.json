@@ -1,0 +1,21 @@
+{
+ "generated": "2026-12-25",
+ "sources": [
+  {
+   "name": "Own site searches and support requests",
+   "ok": true,
+   "detail": "0 signals from local database data/dev.sqlite"
+  },
+  {
+   "name": "Wikipedia page views",
+   "ok": false,
+   "detail": "unreachable (ENOTFOUND)"
+  },
+  {
+   "name": "Google Trends UK daily feed",
+   "ok": false,
+   "detail": "unreachable (ENOTFOUND)"
+  }
+ ],
+ "candidates": []
+}

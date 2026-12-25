@@ -1,0 +1,15 @@
+# Cloudflare Pages + D1 (both on the free plan). Nothing here creates an account or deploys anything by itself.
+name = "trigandtarn"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "trigandtarn"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+migrations_dir = "migrations"
+
+# Secrets are set with `wrangler pages secret put <NAME>`, never written in this file:
+#   ADMIN_TOKEN            long random string for /admin/ (16+ characters)
+#   STRIPE_SECRET_KEY      only when taking payment is approved; without it checkout stays in test mode
+#   STRIPE_WEBHOOK_SECRET  from the Stripe webhook endpoint for /api/stripe/webhook

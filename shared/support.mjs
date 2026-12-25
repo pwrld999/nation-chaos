@@ -5,7 +5,7 @@ const INTENTS = [
   { id: 'change_order', words: ['change', 'amend', 'typo', 'spelling', 'spelt', 'wrong date', 'wrong name', 'edit', 'update my order', 'mistake'] },
   { id: 'cancel_refund', words: ['cancel', 'refund', 'money back', 'return', 'send it back', 'changed my mind'] },
   { id: 'download_help', words: ['download', 'file', 'pdf', 'png', 'svg', 'link', "can't open", 'cant open', 'print it myself', 'resolution'] },
-  { id: 'custom_hill', words: ['another hill', 'different hill', 'not listed', 'do you have', 'can you make', 'can you do', 'custom', 'bespoke', 'request', 'add a hill', 'my local hill'] },
+  { id: 'custom_hill', words: ['another hill', 'different hill', 'not listed', 'do you have', 'can you make', 'can you do', 'can you draw', 'could you draw', 'could you make', 'could you do', 'would you draw', 'custom', 'bespoke', 'request', 'add a hill', 'my local hill'] },
   { id: 'product_question', words: ['paper', 'size', 'frame', 'framed', 'colour', 'color', 'gsm', 'quality', 'dimensions', 'accurate', 'scale'] },
   { id: 'wholesale', words: ['wholesale', 'stockist', 'trade', 'bulk', 'shop owner', 'gift shop', 'collaborat'] },
 ];

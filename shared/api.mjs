@@ -243,15 +243,20 @@ export async function overview(env, days = 30) {
   const step = t => f[t]?.visitors ?? 0;
   const funnel = [['Visited', visitors], ['Viewed a print', step('product_view')], ['Added to basket', step('add_to_basket')], ['Started checkout', step('begin_checkout')], ['Ordered', step('purchase')]].map(([label, n]) => ({ label, n }));
   const daily = await all(env, "SELECT day, COUNT(DISTINCT visitor) AS visitors, SUM(type = 'purchase') AS orders FROM events WHERE day >= ? GROUP BY day ORDER BY day", since);
-  const products = await all(env, "SELECT product, SUM(type = 'product_view') AS views, SUM(type = 'add_to_basket') AS adds, SUM(type = 'purchase') AS orders FROM events WHERE day >= ? AND product IS NOT NULL GROUP BY product ORDER BY views DESC LIMIT 40", since);
-  const channels = await all(env, "SELECT COALESCE(utm_source, ref_domain, 'direct / unknown') AS channel, COUNT(DISTINCT visitor || day) AS visitors, SUM(type = 'purchase') AS orders FROM events WHERE day >= ? GROUP BY channel ORDER BY visitors DESC LIMIT 15", since);
+  const products = await all(env, "SELECT product, SUM(type = 'product_view') AS views, SUM(type = 'add_to_basket') AS adds, SUM(type = 'purchase') AS orders FROM events WHERE day >= ? AND product IS NOT NULL AND type IN ('product_view','add_to_basket','purchase') GROUP BY product ORDER BY views DESC LIMIT 40", since);
+  // First-touch attribution: each anonymous visitor-day belongs to the first campaign tag or referring site seen that day.
+  const channels = await all(env, `WITH ft AS (SELECT e.visitor, e.day, MAX(e.type = 'purchase') AS ordered,
+      (SELECT COALESCE(x.utm_source, x.ref_domain) FROM events x WHERE x.visitor = e.visitor AND x.day = e.day AND (x.utm_source IS NOT NULL OR x.ref_domain IS NOT NULL) ORDER BY x.id LIMIT 1) AS ch
+      FROM events e WHERE e.day >= ? GROUP BY e.visitor, e.day)
+    SELECT COALESCE(ch, 'direct / unknown') AS channel, COUNT(*) AS visitors, SUM(ordered) AS orders FROM ft GROUP BY channel ORDER BY visitors DESC LIMIT 15`, since);
+  const searches = await all(env, "SELECT LOWER(product) AS term, COUNT(*) AS n FROM events WHERE day >= ? AND type = 'search' AND product IS NOT NULL GROUP BY term ORDER BY n DESC LIMIT 20", since);
   const money = await env.DB.prepare(`SELECT payment_mode, COUNT(*) AS orders, COALESCE(SUM(total_p),0) AS revenue_p, COALESCE(SUM(cost_p),0) AS cost_p FROM orders WHERE created_at >= ? AND status NOT IN ('cancelled','refunded','pending_payment') GROUP BY payment_mode`).bind(since).all();
   const m = Object.fromEntries(money.results.map(r => [r.payment_mode, r]));
   const live = m.stripe || { orders: 0, revenue_p: 0, cost_p: 0 }, test = m.test || { orders: 0, revenue_p: 0, cost_p: 0 };
   const fees = live.orders ? Math.round(live.revenue_p * cfg.fees.cardPct / 100) + live.orders * cfg.fees.cardFixed : 0;
   const openTickets = await env.DB.prepare("SELECT COUNT(*) AS n FROM tickets WHERE status = 'open'").first('n');
   const toFulfil = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE status IN ('paid','in_production')").first('n');
-  return { days, since, mode: cfg.mode, visitors, funnel, conversionPct: visitors ? Math.round((step('purchase') / visitors) * 10000) / 100 : null, daily, products, channels,
+  return { days, since, mode: cfg.mode, visitors, funnel, conversionPct: visitors ? Math.round((step('purchase') / visitors) * 10000) / 100 : null, daily, products, channels, searches,
     real: { orders: live.orders, revenue_p: live.revenue_p, supplier_cost_p: live.cost_p, card_fees_p: fees, profit_p: live.revenue_p - live.cost_p - fees },
     test: { orders: test.orders, value_p: test.revenue_p }, openTickets, toFulfil };
 }

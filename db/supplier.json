@@ -1,1 +1,91 @@
-{}
+{
+ "chosen": null,
+ "candidates": [
+  {
+   "name": "Prodigi",
+   "hq": "UK",
+   "fees": "No subscription on the standard plan (third-party sources)",
+   "api": "REST API with free sandbox and quote endpoint",
+   "notes": "Print quality well reviewed; some delivery-delay and support complaints. A3 art print listed at $14 in one third-party review.",
+   "sources": [
+    "s14",
+    "s15",
+    "s28"
+   ]
+  },
+  {
+   "name": "Printful",
+   "hq": "Latvia/US, UK centre in Birmingham",
+   "fees": "No setup or monthly fees (vendor claim)",
+   "api": "REST API",
+   "notes": "Vendor claims 2-day UK delivery. A3 poster listed at $17.95 in one third-party review.",
+   "sources": [
+    "s13",
+    "s14"
+   ]
+  },
+  {
+   "name": "Gelato",
+   "hq": "Norway, local print network",
+   "fees": "Free tier reported by a competitor's comparison; unverified",
+   "api": "REST API",
+   "notes": "No independent pricing or delivery evidence found.",
+   "sources": [
+    "s13"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "Supplier account",
+   "status": "blocked",
+   "detail": "No account exists. Creating one needs the owner's approval (task t03)."
+  },
+  {
+   "name": "Unit costs",
+   "status": "unverified",
+   "detail": "A4 £6.00, A3 £9.00, A2 £13.00, postage £4.50 are estimates, not quotes."
+  },
+  {
+   "name": "Product availability",
+   "status": "unknown",
+   "detail": "Cannot be checked without API access. automation/inventory.mjs will poll the quote endpoint once a key is set."
+  },
+  {
+   "name": "Dispatch time",
+   "status": "unknown",
+   "detail": "Site copy says 'planned'. Confirm with the supplier before launch."
+  },
+  {
+   "name": "Print file format",
+   "status": "unknown",
+   "detail": "Confirm whether the supplier accepts PDF or needs a 300 dpi PNG; automation/fulfil.mjs can produce either."
+  },
+  {
+   "name": "Supplier quote",
+   "status": "blocked",
+   "detail": "No supplier API key configured, so costs and availability were not checked. Config costs remain unverified estimates."
+  },
+  {
+   "name": "Margin Digital download",
+   "status": "ok",
+   "detail": "£6.69 contribution on £7.00 (95.6%)."
+  },
+  {
+   "name": "Margin A4 print",
+   "status": "ok",
+   "detail": "£10.92 contribution on £21.95 (49.7%), on unverified costs."
+  },
+  {
+   "name": "Margin A3 print",
+   "status": "ok",
+   "detail": "£15.80 contribution on £29.95 (52.8%), on unverified costs."
+  },
+  {
+   "name": "Margin A2 print",
+   "status": "ok",
+   "detail": "£21.65 contribution on £39.95 (54.2%), on unverified costs."
+  }
+ ],
+ "lastRun": "2026-12-25"
+}

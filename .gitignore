@@ -6,3 +6,4 @@ data/*.sqlite*
 *.log
 tests/e2e/shots/
 shared/*.gen.mjs
+out/

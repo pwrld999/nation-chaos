@@ -8,9 +8,9 @@
   "scripts": {
     "terrain": "node art/build-terrain.mjs",
     "build": "node scripts/build.mjs",
-    "dev": "node server/dev.mjs",
-    "test": "node --test --disable-warning=ExperimentalWarning tests/",
-    "e2e": "node tests/e2e/run.mjs",
+    "dev": "node --disable-warning=ExperimentalWarning server/dev.mjs",
+    "test": "node --test --disable-warning=ExperimentalWarning tests/*.test.mjs",
+    "e2e": "node --disable-warning=ExperimentalWarning tests/e2e/run.mjs",
     "weekly": "node automation/weekly.mjs",
     "db": "node scripts/bizdb.mjs"
   }
