@@ -1,6 +1,6 @@
 # 30-day content calendar
 
-> **DRAFT for owner approval — nothing here has been published.** Generated 2026-12-25 by automation/content-gen.mjs from catalogue facts.
+> **DRAFT for owner approval — nothing here has been published.** Generated 2026-12-27 by automation/content-gen.mjs from catalogue facts.
 > Rules followed: no invented reviews or customer stories, no claims about delivery speed or print quality until a sample and supplier are confirmed, no footage presented as real unless it is.
 
 Starts Mon 11 Jan (change with `--start YYYY-MM-DD`). Rhythm: four short videos a week cross-posted to TikTok, Reels and Shorts; one fresh pin a day; one search guide or community post a week; a weekly numbers review.

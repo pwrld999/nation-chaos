@@ -57,7 +57,8 @@ const page = async (path, html, { index = true, priority = 0.5 } = {}) => { awai
 await page('/', T.home(cfg, products), { priority: 1 });
 await page('/prints/', T.collection(cfg, products), { priority: 0.9 });
 for (const p of products) await page(`/prints/${p.slug}/`, T.product(cfg, p, products, inline[p.slug]), { priority: 0.8 });
-for (const g of guides(cfg)) await page(`/guides/${g.slug}/`, T.article(cfg, g), { priority: 0.6 });
+for (const g of guides(cfg)) await page(`/guides/${g.slug}/`, T.article(cfg, { ...g, cards: g.pick ? products.filter(g.pick).sort((a, b) => b.heightM - a.heightM) : [] }), { priority: 0.6 });
+for (const a of T.AREAS) await page(`/areas/${a.slug}/`, T.area(cfg, a, products), { priority: 0.7 });
 for (const g of policies(cfg)) await page(`/${g.slug}/`, T.article(cfg, { ...g, dir: '' }), { priority: 0.2 });
 await page('/help/', T.help(cfg), { priority: 0.4 });
 await page('/basket/', T.basket(cfg), { index: false });

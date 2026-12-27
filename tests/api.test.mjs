@@ -30,6 +30,17 @@ test('basket pricing is server-side and enforces shipping rules', () => {
   assert.ok(!priceBasket([item({ personal: '<b>hi</b>' })]).lines[0].personal.includes('<'));
 });
 
+test('built site has the gift guides and area pages, each listing real prints', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const [path, mustLink] of [['guides/gifts-for-munro-baggers', '/prints/ben-nevis/'], ['guides/three-peaks-challenge-gifts', '/prints/whernside/'], ['guides/wainwright-completion-gifts', '/prints/catbells/'], ['areas/lake-district', '/prints/helvellyn/'], ['areas/eryri-snowdonia', '/prints/tryfan/'], ['areas/scottish-highlands-and-islands', '/prints/suilven/'], ['areas/yorkshire-dales-and-peak-district', '/prints/mam-tor/']]) {
+    const html = readFileSync(`${root}dist/${path}/index.html`, 'utf8');
+    assert.ok(html.includes(`href="${mustLink}"`), `${path} links ${mustLink}`);
+    assert.ok(readFileSync(`${root}dist/sitemap.xml`, 'utf8').includes(`/${path}/`), `${path} is in the sitemap`);
+  }
+  assert.ok(!readFileSync(`${root}dist/guides/wainwright-completion-gifts/index.html`, 'utf8').includes('/prints/ben-nevis/"><'), 'Wainwright guide lists only Wainwrights');
+  assert.match(readFileSync(`${root}dist/credits/index.html`, 'utf8'), /Environment Agency copyright and\/or database right 2015/);
+});
+
 test('order flow: create, read with token, lookup, download, admin transitions', async () => {
   const env = mkEnv();
   let r = await call(env, '/api/orders', { method: 'POST', body: { items: [item(), item({ format: 'digital', cw: 'night' })], customer, agree: true } });
@@ -55,6 +66,7 @@ test('order flow: create, read with token, lookup, download, admin transitions',
   assert.ok(svg.includes('--tt-bg:#16233A'), 'colourway applied');
   assert.ok(svg.includes('@font-face'), 'fonts embedded');
   assert.ok(svg.includes('data-tt="wm"'), 'test orders keep the preview mark');
+  assert.match(svg, /<desc>[^<]*Environment Agency[^<]*Copernicus[^<]*<\/desc>/, 'data credit travels with the delivered file');
   assert.equal((await call(env, `/api/download?ref=${ref}&t=${token}&i=0`)).status, 403, 'physical lines are not downloadable');
   assert.equal((await call(env, `/api/download?ref=${ref}&t=bad&i=1`)).status, 404);
 

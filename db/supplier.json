@@ -87,5 +87,12 @@
    "detail": "£21.65 contribution on £39.95 (54.2%), on unverified costs."
   }
  ],
- "lastRun": "2026-12-25"
+ "lastRun": "2026-12-25",
+ "benchmarks": [
+  {
+   "date": "2026-12-27",
+   "note": "One UK printer lists A3 giclée at £7 plus £4.95 tracked postage (£11.95 delivered). Our working estimate is £9 + £4.50 (£13.50). The estimate is in a plausible range but is still not a quote from a print-on-demand supplier with an order API.",
+   "source": "s50"
+  }
+ ]
 }

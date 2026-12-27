@@ -1,12 +1,57 @@
 {
- "note": "Check of each catalogue hill's listed height against independent published sources, by web search on 2026-12-25. Wikipedia's API rate-limited this network (HTTP 429) and the Database of British and Irish Hills (now at hill-bagging.co.uk) refuses automated requests, so neither could be read directly. 'confirmed' means at least one independent source in the search results gave the same figure. Summit positions were NOT checked except where stated; they are cross-checked against elevation data only (catalog/terrain-check.json).",
+ "note": "Check of each catalogue hill's listed height against independent published sources, by web search on 2026-12-25 and 2026-12-27. Wikipedia's API rate-limited this network (HTTP 429) and the Database of British and Irish Hills (now at hill-bagging.co.uk) refuses automated requests, so neither could be read directly. 'confirmed' means at least one independent source in the search results gave the same figure. Summit positions were NOT checked except where stated; they are cross-checked against elevation data only (catalog/terrain-check.json).",
  "confirmed": {
-  "buachaille-etive-mor": "1,021 m (Stob Dearg 1,021.4 m)", "an-teallach": "1,062 m (Bidein a' Ghlas Thuill)", "ben-lomond": "974 m", "schiehallion": "1,083 m", "cairn-gorm": "1,245 m (1,244.8 m)", "ben-macdui": "1,309 m", "ben-lawers": "1,214 m",
-  "sgurr-alasdair": "992 m; position moved 59 m north to match published grid ref NG 45007 20772", "suilven": "731 m", "the-storr": "719 m", "goatfell": "874 m (one table says 875)", "scafell-pike": "978 m", "helvellyn": "950 m", "skiddaw": "931 m", "blencathra": "868 m (Hallsfell Top)", "great-gable": "899 m",
-  "old-man-of-coniston": "803 m (one list says 802)", "ingleborough": "724 m (one list says 723)", "pen-y-ghent": "694 m", "whernside": "736 m", "kinder-scout": "636 m (one source says 637)", "mam-tor": "517 m", "the-cheviot": "815 m", "yr-wyddfa": "1,085 m",
-  "tryfan": "918 m (older sources say 915)", "glyder-fawr": "1,001 m (older lists say 999)", "cadair-idris": "893 m (Penygadair)", "pen-y-fan": "886 m", "cnicht": "689 m", "sugar-loaf": "596 m", "slieve-donard": "850 m"
+  "buachaille-etive-mor": "1,021 m (Stob Dearg 1,021.4 m)",
+  "an-teallach": "1,062 m (Bidein a' Ghlas Thuill)",
+  "ben-lomond": "974 m",
+  "schiehallion": "1,083 m",
+  "cairn-gorm": "1,245 m (1,244.8 m)",
+  "ben-macdui": "1,309 m",
+  "ben-lawers": "1,214 m",
+  "sgurr-alasdair": "992 m; position moved 59 m north to match published grid ref NG 45007 20772",
+  "suilven": "731 m",
+  "the-storr": "719 m",
+  "goatfell": "874 m (one table says 875)",
+  "scafell-pike": "978 m",
+  "helvellyn": "950 m",
+  "skiddaw": "931 m",
+  "blencathra": "868 m (Hallsfell Top)",
+  "great-gable": "899 m",
+  "old-man-of-coniston": "803 m (one list says 802)",
+  "ingleborough": "724 m (one list says 723)",
+  "pen-y-ghent": "694 m",
+  "whernside": "736 m",
+  "kinder-scout": "636 m (one source says 637)",
+  "mam-tor": "517 m",
+  "the-cheviot": "815 m",
+  "yr-wyddfa": "1,085 m",
+  "tryfan": "918 m (older sources say 915)",
+  "glyder-fawr": "1,001 m (older lists say 999)",
+  "cadair-idris": "893 m (Penygadair)",
+  "pen-y-fan": "886 m",
+  "cnicht": "689 m",
+  "sugar-loaf": "596 m",
+  "slieve-donard": "850 m",
+  "ben-nevis": "1,345 m (Ordnance Survey 2016 remeasurement: 1,344.527 m, rounded to 1,345)",
+  "liathach": "1,055 m (Spidean a' Choire Lèith; sources give 1,054.8–1,055)",
+  "catbells": "451 m"
  },
- "sourcesDiffer": { "stac-pollaidh": "Listed 612 m; one source in the results says 613 m. Check against the OS map before launch." },
- "notConfirmed": { "ben-nevis": "1,345 m: widely published, but no result in these searches stated it", "liathach": "1,055 m (Spidean a' Choire Lèith): results only gave the lower Munro, Mullach an Rathain, 1,023 m", "catbells": "451 m: not in results", "roseberry-topping": "320 m: not in results" },
- "sources": ["https://www.stevenfallon.co.uk/sgurr-alasdair.html", "https://hilltopviews.org.uk/hill.php?id=1239", "https://www.walkhighlands.co.uk/hewitts/hewitts-height", "https://www.walkupscafellpike.co.uk/highest-mountains-england/", "https://hilltopviews.org.uk/catalogues.php?id=9", "https://www.nationaltrust.org.uk/visit/wales/countryside-woodland/mountains-in-wales", "https://www.rhb.org.uk/marilyns/rhb199206.htm"]
+ "sourcesDiffer": {
+  "stac-pollaidh": "Listed 612 m; one source in the results says 613 m. Check against the OS map before launch."
+ },
+ "notConfirmed": {
+  "roseberry-topping": "320 m: not in results"
+ },
+ "sources": [
+  "https://www.stevenfallon.co.uk/sgurr-alasdair.html",
+  "https://hilltopviews.org.uk/hill.php?id=1239",
+  "https://www.walkhighlands.co.uk/hewitts/hewitts-height",
+  "https://www.walkupscafellpike.co.uk/highest-mountains-england/",
+  "https://hilltopviews.org.uk/catalogues.php?id=9",
+  "https://www.nationaltrust.org.uk/visit/wales/countryside-woodland/mountains-in-wales",
+  "https://www.rhb.org.uk/marilyns/rhb199206.htm",
+  "https://www.ordnancesurvey.co.uk/blog/britains-tallest-mountain-is-taller",
+  "https://www.stevenfallon.co.uk/liathach-spidean-a-choire-leith.html",
+  "https://en.wikipedia.org/wiki/Cat_Bells"
+ ]
 }

@@ -137,7 +137,8 @@ fieldset{border:0;padding:0;margin:0 0 1.5em;min-width:0}
 legend{padding:0}
 .seg{display:flex;flex-wrap:wrap}.seg legend{width:100%}
 .seg label{flex:1}
-.seg input,.swatches input,.formats input{position:absolute;opacity:0;pointer-events:none}
+.seg input,.swatches input,.formats input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;border:0;margin:0;clip-path:inset(50%)}
+.seg label,.swatches label,.formats label{position:relative}
 .seg span{display:flex;justify-content:center;align-items:center;min-height:48px;border:1.5px solid var(--ink);font:500 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:var(--card)}
 .seg label+label span{border-left:0}
 .seg input:checked+span{background:var(--ink);color:var(--paper)}

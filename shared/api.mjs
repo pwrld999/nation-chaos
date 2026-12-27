@@ -182,7 +182,8 @@ export async function masterSvg(request, env, line, { watermark }) {
   const personal = clean(line.personal, cfg.personalMax).replace(/&/g, '&amp;');
   svg = svg.replace(/(<text class="tt-personal"[^>]*>)[^<]*(<\/text>)/, `$1${personal}$2`);
   if (!watermark) svg = svg.replace(/<g data-tt="wm">.*?<\/g>/s, '');
-  return svg.replace(/<style>/, `<style>${fontCss}`);
+  const credit = '<desc>Drawn by Trig &amp; Tarn from Terrain Tiles (Mapzen, Registry of Open Data on AWS). United Kingdom terrain data © Environment Agency copyright and/or database right 2015, Open Government Licence v3.0. Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. SRTM terrain data courtesy of the U.S. Geological Survey. Not for navigation.</desc>';
+  return svg.replace(/<style>/, `${credit}<style>${fontCss}`);
 }
 async function download(request, env, admin = false) {
   const q = new URL(request.url).searchParams, ref = q.get('ref') || '', i = Number(q.get('i'));

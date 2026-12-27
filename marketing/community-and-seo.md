@@ -1,6 +1,6 @@
 # Communities and search
 
-> **DRAFT for owner approval — nothing here has been published.** Generated 2026-12-25 by automation/content-gen.mjs from catalogue facts.
+> **DRAFT for owner approval — nothing here has been published.** Generated 2026-12-27 by automation/content-gen.mjs from catalogue facts.
 > Rules followed: no invented reviews or customer stories, no claims about delivery speed or print quality until a sample and supplier are confirmed, no footage presented as real unless it is.
 
 ## Communities: where, and on what terms
@@ -35,8 +35,8 @@ Search volumes below are **not verified**: the keyword tools were not reachable 
 | /guides/hill-lists-explained/ | "munros corbetts wainwrights difference" | Built |
 | /guides/what-to-write-on-a-summit-print/ | "what to write on a personalised print" | Built |
 | /guides/how-the-prints-are-drawn/ | "ridgeline map", "joy plot mountain" | Built |
-| Gifts for Munro baggers | "munro bagger gift" | To write |
-| Gifts for someone who has done the Three Peaks | "three peaks challenge gift" | To write |
-| Wainwright completion gifts | "wainwrights completion gift" | To write |
-| Region pages (Lake District, Eryri, Glen Coe…) | "lake district prints" | To build from the filter pages |
+| /guides/gifts-for-munro-baggers/ | "munro bagger gift" | Built |
+| /guides/three-peaks-challenge-gifts/ | "three peaks challenge gift" | Built |
+| /guides/wainwright-completion-gifts/ | "wainwrights completion gift" | Built |
+| /areas/&lt;area&gt;/ × 4 (Lake District, Eryri, Scotland, Dales & Peak) | "lake district prints", "snowdonia prints" | Built |
 

@@ -109,6 +109,17 @@ try {
   const nf = await p.goto(`${base}/no-such-page/`);
   assert.equal(nf.status(), 404); assert.ok(await p.locator('text=off the edge of the map').isVisible());
   ok('404 page is helpful');
+
+  // every page type at phone width, in a plain (non-emulated) narrow window, where stray wide elements show up as sideways scroll
+  const narrow = await browser.newContext({ viewport: { width: 360, height: 780 }, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36' });
+  const n = await narrow.newPage(); watch(n);
+  for (const path of ['/', '/prints/', '/prints/helvellyn/', '/prints/buachaille-etive-mor/', '/basket/', '/checkout/', '/help/', '/guides/gifts-for-munro-baggers/', '/guides/hill-lists-explained/', '/areas/lake-district/', '/delivery-returns/', '/credits/']) {
+    await n.goto(base + path, { waitUntil: 'networkidle' });
+    const over = await n.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert.ok(over <= 0, `${path} scrolls sideways by ${over}px at 360px wide`);
+  }
+  await narrow.close();
+  ok('no page scrolls sideways at 360 px: home, collection, product, basket, checkout, help, guides, areas, policies');
   await phone.close();
 
   // ---------- a second visitor who only browses, so the funnel has a drop-off ----------
@@ -134,9 +145,9 @@ try {
   await a.fill('#tok', ADMIN); await a.click('.login button');
   await a.waitForSelector('.tiles');
   const tiles = await a.locator('.tile b').allTextContents();
-  assert.equal(tiles[0], '2', 'two visitors counted'); assert.equal(tiles[2], '0', 'no real orders'); assert.equal(tiles[3], '£0.00', 'no real profit claimed');
+  assert.equal(tiles[0], '3', 'three visitors counted: phone, narrow-window sweep and desktop'); assert.equal(tiles[2], '0', 'no real orders'); assert.equal(tiles[3], '£0.00', 'no real profit claimed');
   assert.match(await a.locator('.panel', { hasText: 'Where visitors come from' }).textContent(), /pinterest/);
-  ok('overview: 2 visitors, test order excluded from real revenue, Pinterest campaign attributed');
+  ok('overview: 3 visitors, test order excluded from real revenue, Pinterest campaign attributed');
   await a.screenshot({ path: shots + 'admin-overview.png', fullPage: true });
   for (const [tab, expect, file] of [['orders', ref, 'admin-orders'], ['support', 'Drafted reply', 'admin-support'], ['catalogue', 'Formats and unit economics', 'admin-catalogue'], ['pricing', 'Price recommendations', 'admin-pricing'], ['viability', 'Can this reach', 'admin-viability'], ['research', 'Product opportunities', 'admin-research'], ['plan', 'Decisions', 'admin-plan']]) {
     await a.click(`[data-tab=${tab}]`);

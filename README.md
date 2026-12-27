@@ -9,6 +9,8 @@ Prints of British hills, drawn by code from open elevation data. Sold as an inst
 | What | Where |
 |---|---|
 | Current state, approvals needed, how to resume | [PROGRESS.md](PROGRESS.md) |
+| What only the owner can do, step by step | [docs/OWNER_CHECKLIST.md](docs/OWNER_CHECKLIST.md) |
+| Screenshots of the store and dashboard | `docs/screens/` |
 | Can it make £5,000 a month? The model and the costs | [docs/VIABILITY.md](docs/VIABILITY.md) |
 | Market research: 25 opportunities scored, with sources | [research/MARKET_RESEARCH.md](research/MARKET_RESEARCH.md) |
 | Business database: research, decisions, experiments, results, tasks | `db/*.json` (`npm run db list tasks`) |
@@ -22,7 +24,7 @@ Needs Node 22 or later. There are no npm dependencies to install.
 ```sh
 npm run build     # catalogue, artwork and pages -> dist/
 npm run dev       # store on http://localhost:8788, admin on /admin/ (token printed in the terminal)
-npm test          # 24 unit, API and automation tests
+npm test          # 25 unit, API and automation tests
 npm run e2e       # browser test of the whole purchase path (needs Playwright + Chromium)
 npm run weekly    # all monitors and reports, then a summary in reports/
 ```
@@ -40,7 +42,7 @@ browser ── site/assets/app.js ──> /api/*  = shared/api.mjs
 ```
 
 - **Artwork** (`art/`): elevation tiles are sampled into a grid per hill (`npm run terrain`, results committed in `catalog/terrain/`), then drawn as a ridgeline or contour poster in SVG. Colourway and the personal line are changed live in the browser.
-- **Storefront** (`site/`): home, filterable collection, 36 product pages, basket, checkout, order page with downloads, help and policies, three guides. Mobile-first, no frameworks, self-hosted fonts.
+- **Storefront** (`site/`): home, filterable collection, 36 product pages, four area pages, basket, checkout, order page with downloads, help and policies, six guides. Mobile-first, no frameworks, self-hosted fonts.
 - **Orders** (`shared/api.mjs`, `migrations/`): server-side pricing, order status steps with an audit trail, token-protected order pages, digital delivery, Stripe Checkout and webhook verification (written and unit-tested, never run against Stripe).
 - **Admin** (`/admin/`): visitors and funnel, channels, orders to fulfil, support inbox with drafted replies, catalogue checks, price recommendations, viability model, research and task list.
 - **Analytics**: counted on the server with a daily-rotating hash. No cookies, no IP addresses stored, no third parties.
@@ -81,4 +83,4 @@ Add it to `catalog/peaks.json`, then `npm run terrain -- <slug>`, `python3 scrip
 
 ## Data and licences
 
-Elevation: Terrain Tiles (Mapzen/AWS Open Data; SRTM, EU-DEM and others). Attribution is on the site's credits page; the upstream terms still need reading in full before launch (task t05). Fonts: Fraunces, Hanken Grotesk, IBM Plex Mono (SIL Open Font Licence).
+Elevation: Terrain Tiles (Mapzen/AWS Open Data; SRTM, EU-DEM and others). UK coverage is Environment Agency LIDAR under the Open Government Licence v3.0, with EU-DEM (Copernicus) and SRTM (USGS). Each source's required credit is on the credits page and inside every delivered file. Fonts: Fraunces, Hanken Grotesk, IBM Plex Mono (SIL Open Font Licence).

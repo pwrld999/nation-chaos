@@ -1,6 +1,6 @@
 # Short-video scripts (TikTok · Instagram Reels · YouTube Shorts)
 
-> **DRAFT for owner approval — nothing here has been published.** Generated 2026-12-25 by automation/content-gen.mjs from catalogue facts.
+> **DRAFT for owner approval — nothing here has been published.** Generated 2026-12-27 by automation/content-gen.mjs from catalogue facts.
 > Rules followed: no invented reviews or customer stories, no claims about delivery speed or print quality until a sample and supplier are confirmed, no footage presented as real unless it is.
 
 Each script is one vertical video, 10–15 seconds, posted to all three platforms. "Generated" assets are made by `node automation/make-assets.mjs`; anything marked FILM needs real footage from the owner.

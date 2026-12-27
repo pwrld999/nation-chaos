@@ -1,49 +1,302 @@
 [
- {"id":"s1","title":"WorldFirst – Trending products 2027 (cites Whatnot consumer trends report)","url":"https://www.worldfirst.com/uk/blog/e-commerce-online-sellers/trending-products-2027/","quality":"secondary/vendor"},
- {"id":"s2","title":"Uswitch – Condensation nation: 64% of UK households (18m homes) dealing with condensation, damp or mould (survey Jan–Feb 2026)","url":"https://www.uswitch.com/media-centre/2026/02/condensation-nation-two-thirds-of-households-struggle-with-damp-and-mould-as-high-energy-bills-cause-a-third-to-turn-down-heating/","quality":"survey press release"},
- {"id":"s3","title":"Meaco – BBC News feature on a 'boom' in dehumidifiers (company statement, undated)","url":"https://blog.meaco.com/?p=8716","quality":"company statement"},
- {"id":"s4","title":"LTA – 860,000 padel players in Britain in 2025; 1,553 courts at 559 venues","url":"https://www.ltapadel.org.uk/news/2026/march/860000-players-lta-unveils-latest-figures-on-growth-of-padel-in-britain/","quality":"governing body"},
- {"id":"s5","title":"LTA – World Padel Day: record 1.5 million people playing padel (Oct 2026)","url":"https://ltapadel.org.uk/news/2026/october/lta-marks-world-padel-day-with-record-1.5-million-people-playing-padel-in-britain","quality":"governing body"},
- {"id":"s6","title":"EightX – UK ecommerce return rate benchmark (clothing 23.6% UK-specific; home ~19%, electronics ~11% estimates)","url":"https://eightx.co/blog/uk-ecommerce-return-rate-benchmark","quality":"agency blog"},
- {"id":"s7","title":"FastMoss – Best-selling TikTok Shop UK products 2026 (skincare, supplements, apparel lead)","url":"https://www.fastmoss.com/blog/best-selling-tiktok-shop-products-uk-2026/","quality":"analytics vendor"},
- {"id":"s8","title":"Deep Market Insights – UK indoor plants market 2026–2034 (4.13% CAGR; accessories fastest-growing segment)","url":"https://deepmarketinsights.com/vista/insights/indoor-plants-market/united-kingdom","quality":"paid-report summary"},
- {"id":"s9","title":"HTA – Garden centres: strong 2025 (+9%), profitability pressure in 2026","url":"https://hta.org.uk/news/garden-centres-show-a-steady-finish-to-a-strong-2025-performance","quality":"trade body"},
- {"id":"s10","title":"BMC – 3.58 million people regularly hill/mountain walking in England, +40% since 2015/16 (Sport England Active Lives)","url":"https://thebmc.co.uk/thousands-more-embrace-hill-walking","quality":"governing body citing national survey"},
- {"id":"s11","title":"Sport and Recreation Alliance – Reconomics 3.0 (2026): >1m more hill walkers than 10 years ago","url":"https://sportandrecreation.org.uk/files/reconomics-3-0-2026---summary-report-270126103416.pdf","quality":"sector report"},
- {"id":"s12","title":"Database of British and Irish Hills – downloads page (CC BY 4.0; CSV available)","url":"https://hills-database.co.uk/downloads.html","quality":"primary"},
- {"id":"s13","title":"Printful UK – no setup or monthly fees; Birmingham fulfilment centre (vendor claims)","url":"https://www.printful.com/uk/drop-shipping","quality":"vendor"},
- {"id":"s14","title":"Ecommerce Platforms – Prodigi review (A3 art print listed at $14.00; shipping 3–13 days by destination)","url":"https://ecommerce-platforms.com/articles/prodigi-review","quality":"third-party review, may be outdated"},
- {"id":"s15","title":"Prodigi – Print API FAQ (sandbox environment, quote endpoint, no charge in sandbox)","url":"https://prodigi.com/faq/print-api","quality":"primary"},
- {"id":"s16","title":"UK Pet Food – dog ownership up from 33% (2021) to 41% of households (Jan 2026 survey, n=8,951)","url":"https://www.ukpetfood.org/resource/britain-s-dog-ownership-boom-as-15-5-million-dogs-now-live-in-uk-homes.html","quality":"trade body survey"},
- {"id":"s17","title":"GOV.UK – Major updates to product safety laws (consultation, March 2026): overseas sellers need a UK responsible person; onward sellers must provide safety information","url":"https://www.gov.uk/government/news/major-updates-to-product-safety-laws-to-ensure-theyre-fit-for-the-modern-age","quality":"primary"},
- {"id":"s18","title":"Outdoor Swimmer – open-water swimming participation has more than doubled","url":"https://outdoorswimmer.com/news/open-water-swimming-has-doubled-in-popularity-since-2017/","quality":"trade press"},
- {"id":"s19","title":"Not On The High Street – Replay Prints Munro checklist print (£28, on sale £23.80)","url":"https://www.notonthehighstreet.com/replayprints/product/munro-checklist-prints","quality":"competitor listing"},
- {"id":"s20","title":"Holly – The Munros map checklist (from £28); A3 limited-edition Munro risograph (£38)","url":"https://holly.co/shop/product/the-munros-map-checklist/b3755bd8-e742-4bf8-8ac5-ddac9c6bb916","quality":"competitor listing"},
- {"id":"s21","title":"Ordnance Survey shop – Munro bagging collect & scratch map","url":"https://shop.ordnancesurvey.co.uk/munro-bagging-collect-scratch-map/","quality":"competitor listing"},
- {"id":"s22","title":"Stripe UK pricing – 1.5% + 20p standard UK cards, 2.5% + 20p EEA cards, no setup or monthly fee","url":"https://stripe.com/gb/pricing","quality":"primary"},
- {"id":"s23","title":"Consumer Contracts Regulations 2013, reg 28(1)(b) – no 14-day cancellation right for goods made to the consumer's specifications or clearly personalised","url":"https://www.legislation.gov.uk/uksi/2013/3134/regulation/28","quality":"primary legislation"},
- {"id":"s24","title":"Amazon Associates UK – standard commission table (Home 6%, Outdoors 4.5%, Sports & Fitness 4%, other 3%)","url":"https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ","quality":"primary (undated snippet)"},
- {"id":"s25","title":"Gogochimp – UK conversion-rate benchmarks 2026 (median 1.85%; small generalist stores 1.0–1.5%, niche 3–5%)","url":"https://www.gogochimp.com/blog/uk-conversion-rate-benchmarks-2026","quality":"agency blog"},
- {"id":"s26","title":"OptiMonk – conversion benchmarks: home & décor 1.24–1.9%","url":"https://www.optimonk.com/industry-conversion-rate-benchmarks","quality":"vendor blog"},
- {"id":"s27","title":"Technavio – UK personalised gifts market to grow USD 1.26bn 2025–2029 (11% CAGR)","url":"https://www.prnewswire.com/news-releases/personalized-gifts-market-in-the-uk-to-grow-by-usd-1-26-billion-from-2025-2029--driven-by-gift-giving-culture--seasonal-decoration-demand-report-on-market-evolution-powered-by-ai---technavio-302376054.html","quality":"paid-report press release"},
- {"id":"s28","title":"Trustpilot – Prodigi reviews (print quality praised; delays and mixed support noted)","url":"https://ca.trustpilot.com/review/prodigi.com","quality":"customer reviews, partial snippets"},
- {"id":"s29","title":"The Grocer – air fryer ownership and active use rose from 44% (2023) to 60% (2026), Small Appliances Barometer","url":"https://www.thegrocer.co.uk/partner-features/how-the-air-fryer-revolution-is-powering-flavour-exploration-and-category-growth/713802.article","quality":"trade press partner feature"},
- {"id":"s30","title":"Galaxus – walking pads now ~90% of treadmills sold, demand tripled (not UK data)","url":"https://www.galaxus.ch/en/page/walking-pads-booming-on-galaxus-39031","quality":"retailer, non-UK"},
- {"id":"s31","title":"Retail Times – Hobbycraft: searches for 'crochet' up 184% (date unclear)","url":"https://retailtimes.co.uk/tom-daley-launches-range-of-diy-crochet-and-embroidery-kits-exclusively-for-hobbycraft-customers/","quality":"trade press, dated"},
- {"id":"s32","title":"Uswitch – Gen Z households plan to buy warming gadgets as energy bills set to rise (Nov 2026)","url":"https://www.uswitch.com/media-centre/2026/11/heat-child-o-mine-three-fifths-of-gen-z-households-plan-to-buy-warming-gadgets-as-energy-bills-set-to-rocket/","quality":"survey press release"},
- {"id":"s33","title":"Cloudflare – Pages Functions pricing (static requests free and unlimited; Functions share the Workers Free 100,000 requests/day)","url":"https://developers.cloudflare.com/pages/functions/pricing/","quality":"primary"},
- {"id":"s34","title":"Cloudflare – D1 free-tier limits (5m rows read/day, 100k rows written/day, 5 GB) enforced from 1 Sep 2026","url":"https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/","quality":"primary"},
- {"id":"s35","title":"Do Dropshipping – best free UK dropshipping suppliers (Avasam, CJdropshipping, Syncee Starter, EPROLO)","url":"https://dodropshipping.com/best-free-uk-dropshipping-suppliers/","quality":"affiliate-driven review"},
- {"id":"s36","title":"Trustpilot – CJdropshipping / Dropsure reviews (delivery slower than advertised; unfulfilled orders causing refunds and chargebacks)","url":"https://uk.trustpilot.com/review/cjdropshipping.com?page=5","quality":"customer reviews, anecdotal"},
- {"id":"s37","title":"Not On The High Street – Jude River Design personalised mountain contour print (£16 listings; free personal message)","url":"https://www.notonthehighstreet.com/juderiverdesign/product/personalised-mountain-contour-print-hand-illustrated","quality":"competitor listing"},
- {"id":"s38","title":"Harvey Maps – contour map prints (A4/A3; custom message £3 extra; ships within 3 business days)","url":"https://harveymaps.co.uk/acatalog/Contour-Print-Ben-Nevis-WHCPBN.html","quality":"competitor listing"},
- {"id":"s39","title":"Mapelio – personalised Three Peaks map (from £30); framed Snowdon contour map (£48)","url":"https://mapelio.com/products/three-peaks-challenge-personalised-map","quality":"competitor listing"},
- {"id":"s40","title":"AWS Open Data Registry – Terrain Tiles (elevation-tiles-prod, no account required)","url":"https://registry.opendata.aws/terrain-tiles","quality":"primary"},
- {"id":"s41","title":"Tilezen Joerd – terrain tile attribution requirements","url":"https://github.com/tilezen/joerd/blob/master/docs/attribution.md","quality":"primary"},
- {"id":"s42","title":"GOV.UK – data protection fee regime: tier 1 fee raised from £40 to £52","url":"https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response","quality":"primary"},
- {"id":"s43","title":"ClickPost – conversion statistics (organic search ~2.1–2.8%; organic social ~0.7%, citing Contentsquare)","url":"https://www.clickpost.ai/en-us/blog/ecommerce-conversion-rate-statistics","quality":"vendor blog citing third parties"},
- {"id":"s44","title":"Lewis Silkin – UK consults on reform of the general product safety framework (June 2026)","url":"https://www.lewissilkin.com/en/insights/2026/06/01/uk-government-consults-on-proposals-to-reform-the-uks-general-product-safety-fra-102mzh8","quality":"law firm commentary"},
- {"id":"s45","title":"Ideal Home – radiator reflectors; price cap expected to rise ~26% on 1 Jan 2027 (figure unconfirmed by Ofgem in our search)","url":"https://www.idealhome.co.uk/house-manual/energy-saving/lessons-i-learned-from-radiator-reflectors","quality":"consumer press"},
- {"id":"s46","title":"eMarketer – health, personal care & beauty the fastest-growing UK ecommerce category (chart dated Nov 2023)","url":"https://www.emarketer.com/chart/266188/health-personal-care-beauty-fastest-growing-ecommerce-category-uk-millions-uk-health-personal-care-beauty-retail-ecommerce-sales-change-of-category-retail-sales-2021-2027","quality":"analyst, dated"},
- {"id":"s47","title":"UK Pet Food / Dogster – UK pet spending £11.95bn in 2025","url":"https://www.dogster.com/statistics/pet-spending-statistics-uk","quality":"secondary"}
+ {
+  "id": "s1",
+  "title": "WorldFirst – Trending products 2027 (cites Whatnot consumer trends report)",
+  "url": "https://www.worldfirst.com/uk/blog/e-commerce-online-sellers/trending-products-2027/",
+  "quality": "secondary/vendor"
+ },
+ {
+  "id": "s2",
+  "title": "Uswitch – Condensation nation: 64% of UK households (18m homes) dealing with condensation, damp or mould (survey Jan–Feb 2026)",
+  "url": "https://www.uswitch.com/media-centre/2026/02/condensation-nation-two-thirds-of-households-struggle-with-damp-and-mould-as-high-energy-bills-cause-a-third-to-turn-down-heating/",
+  "quality": "survey press release"
+ },
+ {
+  "id": "s3",
+  "title": "Meaco – BBC News feature on a 'boom' in dehumidifiers (company statement, undated)",
+  "url": "https://blog.meaco.com/?p=8716",
+  "quality": "company statement"
+ },
+ {
+  "id": "s4",
+  "title": "LTA – 860,000 padel players in Britain in 2025; 1,553 courts at 559 venues",
+  "url": "https://www.ltapadel.org.uk/news/2026/march/860000-players-lta-unveils-latest-figures-on-growth-of-padel-in-britain/",
+  "quality": "governing body"
+ },
+ {
+  "id": "s5",
+  "title": "LTA – World Padel Day: record 1.5 million people playing padel (Oct 2026)",
+  "url": "https://ltapadel.org.uk/news/2026/october/lta-marks-world-padel-day-with-record-1.5-million-people-playing-padel-in-britain",
+  "quality": "governing body"
+ },
+ {
+  "id": "s6",
+  "title": "EightX – UK ecommerce return rate benchmark (clothing 23.6% UK-specific; home ~19%, electronics ~11% estimates)",
+  "url": "https://eightx.co/blog/uk-ecommerce-return-rate-benchmark",
+  "quality": "agency blog"
+ },
+ {
+  "id": "s7",
+  "title": "FastMoss – Best-selling TikTok Shop UK products 2026 (skincare, supplements, apparel lead)",
+  "url": "https://www.fastmoss.com/blog/best-selling-tiktok-shop-products-uk-2026/",
+  "quality": "analytics vendor"
+ },
+ {
+  "id": "s8",
+  "title": "Deep Market Insights – UK indoor plants market 2026–2034 (4.13% CAGR; accessories fastest-growing segment)",
+  "url": "https://deepmarketinsights.com/vista/insights/indoor-plants-market/united-kingdom",
+  "quality": "paid-report summary"
+ },
+ {
+  "id": "s9",
+  "title": "HTA – Garden centres: strong 2025 (+9%), profitability pressure in 2026",
+  "url": "https://hta.org.uk/news/garden-centres-show-a-steady-finish-to-a-strong-2025-performance",
+  "quality": "trade body"
+ },
+ {
+  "id": "s10",
+  "title": "BMC – 3.58 million people regularly hill/mountain walking in England, +40% since 2015/16 (Sport England Active Lives)",
+  "url": "https://thebmc.co.uk/thousands-more-embrace-hill-walking",
+  "quality": "governing body citing national survey"
+ },
+ {
+  "id": "s11",
+  "title": "Sport and Recreation Alliance – Reconomics 3.0 (2026): >1m more hill walkers than 10 years ago",
+  "url": "https://sportandrecreation.org.uk/files/reconomics-3-0-2026---summary-report-270126103416.pdf",
+  "quality": "sector report"
+ },
+ {
+  "id": "s12",
+  "title": "Database of British and Irish Hills – downloads page (CC BY 4.0; CSV available)",
+  "url": "https://hills-database.co.uk/downloads.html",
+  "quality": "primary"
+ },
+ {
+  "id": "s13",
+  "title": "Printful UK – no setup or monthly fees; Birmingham fulfilment centre (vendor claims)",
+  "url": "https://www.printful.com/uk/drop-shipping",
+  "quality": "vendor"
+ },
+ {
+  "id": "s14",
+  "title": "Ecommerce Platforms – Prodigi review (A3 art print listed at $14.00; shipping 3–13 days by destination)",
+  "url": "https://ecommerce-platforms.com/articles/prodigi-review",
+  "quality": "third-party review, may be outdated"
+ },
+ {
+  "id": "s15",
+  "title": "Prodigi – Print API FAQ (sandbox environment, quote endpoint, no charge in sandbox)",
+  "url": "https://prodigi.com/faq/print-api",
+  "quality": "primary"
+ },
+ {
+  "id": "s16",
+  "title": "UK Pet Food – dog ownership up from 33% (2021) to 41% of households (Jan 2026 survey, n=8,951)",
+  "url": "https://www.ukpetfood.org/resource/britain-s-dog-ownership-boom-as-15-5-million-dogs-now-live-in-uk-homes.html",
+  "quality": "trade body survey"
+ },
+ {
+  "id": "s17",
+  "title": "GOV.UK – Major updates to product safety laws (consultation, March 2026): overseas sellers need a UK responsible person; onward sellers must provide safety information",
+  "url": "https://www.gov.uk/government/news/major-updates-to-product-safety-laws-to-ensure-theyre-fit-for-the-modern-age",
+  "quality": "primary"
+ },
+ {
+  "id": "s18",
+  "title": "Outdoor Swimmer – open-water swimming participation has more than doubled",
+  "url": "https://outdoorswimmer.com/news/open-water-swimming-has-doubled-in-popularity-since-2017/",
+  "quality": "trade press"
+ },
+ {
+  "id": "s19",
+  "title": "Not On The High Street – Replay Prints Munro checklist print (£28, on sale £23.80)",
+  "url": "https://www.notonthehighstreet.com/replayprints/product/munro-checklist-prints",
+  "quality": "competitor listing"
+ },
+ {
+  "id": "s20",
+  "title": "Holly – The Munros map checklist (from £28); A3 limited-edition Munro risograph (£38)",
+  "url": "https://holly.co/shop/product/the-munros-map-checklist/b3755bd8-e742-4bf8-8ac5-ddac9c6bb916",
+  "quality": "competitor listing"
+ },
+ {
+  "id": "s21",
+  "title": "Ordnance Survey shop – Munro bagging collect & scratch map",
+  "url": "https://shop.ordnancesurvey.co.uk/munro-bagging-collect-scratch-map/",
+  "quality": "competitor listing"
+ },
+ {
+  "id": "s22",
+  "title": "Stripe UK pricing – 1.5% + 20p standard UK cards, 2.5% + 20p EEA cards, no setup or monthly fee",
+  "url": "https://stripe.com/gb/pricing",
+  "quality": "primary"
+ },
+ {
+  "id": "s23",
+  "title": "Consumer Contracts Regulations 2013, reg 28(1)(b) – no 14-day cancellation right for goods made to the consumer's specifications or clearly personalised",
+  "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28",
+  "quality": "primary legislation"
+ },
+ {
+  "id": "s24",
+  "title": "Amazon Associates UK – standard commission table (Home 6%, Outdoors 4.5%, Sports & Fitness 4%, other 3%)",
+  "url": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ",
+  "quality": "primary (undated snippet)"
+ },
+ {
+  "id": "s25",
+  "title": "Gogochimp – UK conversion-rate benchmarks 2026 (median 1.85%; small generalist stores 1.0–1.5%, niche 3–5%)",
+  "url": "https://www.gogochimp.com/blog/uk-conversion-rate-benchmarks-2026",
+  "quality": "agency blog"
+ },
+ {
+  "id": "s26",
+  "title": "OptiMonk – conversion benchmarks: home & décor 1.24–1.9%",
+  "url": "https://www.optimonk.com/industry-conversion-rate-benchmarks",
+  "quality": "vendor blog"
+ },
+ {
+  "id": "s27",
+  "title": "Technavio – UK personalised gifts market to grow USD 1.26bn 2025–2029 (11% CAGR)",
+  "url": "https://www.prnewswire.com/news-releases/personalized-gifts-market-in-the-uk-to-grow-by-usd-1-26-billion-from-2025-2029--driven-by-gift-giving-culture--seasonal-decoration-demand-report-on-market-evolution-powered-by-ai---technavio-302376054.html",
+  "quality": "paid-report press release"
+ },
+ {
+  "id": "s28",
+  "title": "Trustpilot – Prodigi reviews (print quality praised; delays and mixed support noted)",
+  "url": "https://ca.trustpilot.com/review/prodigi.com",
+  "quality": "customer reviews, partial snippets"
+ },
+ {
+  "id": "s29",
+  "title": "The Grocer – air fryer ownership and active use rose from 44% (2023) to 60% (2026), Small Appliances Barometer",
+  "url": "https://www.thegrocer.co.uk/partner-features/how-the-air-fryer-revolution-is-powering-flavour-exploration-and-category-growth/713802.article",
+  "quality": "trade press partner feature"
+ },
+ {
+  "id": "s30",
+  "title": "Galaxus – walking pads now ~90% of treadmills sold, demand tripled (not UK data)",
+  "url": "https://www.galaxus.ch/en/page/walking-pads-booming-on-galaxus-39031",
+  "quality": "retailer, non-UK"
+ },
+ {
+  "id": "s31",
+  "title": "Retail Times – Hobbycraft: searches for 'crochet' up 184% (date unclear)",
+  "url": "https://retailtimes.co.uk/tom-daley-launches-range-of-diy-crochet-and-embroidery-kits-exclusively-for-hobbycraft-customers/",
+  "quality": "trade press, dated"
+ },
+ {
+  "id": "s32",
+  "title": "Uswitch – Gen Z households plan to buy warming gadgets as energy bills set to rise (Nov 2026)",
+  "url": "https://www.uswitch.com/media-centre/2026/11/heat-child-o-mine-three-fifths-of-gen-z-households-plan-to-buy-warming-gadgets-as-energy-bills-set-to-rocket/",
+  "quality": "survey press release"
+ },
+ {
+  "id": "s33",
+  "title": "Cloudflare – Pages Functions pricing (static requests free and unlimited; Functions share the Workers Free 100,000 requests/day)",
+  "url": "https://developers.cloudflare.com/pages/functions/pricing/",
+  "quality": "primary"
+ },
+ {
+  "id": "s34",
+  "title": "Cloudflare – D1 free-tier limits (5m rows read/day, 100k rows written/day, 5 GB) enforced from 1 Sep 2026",
+  "url": "https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/",
+  "quality": "primary"
+ },
+ {
+  "id": "s35",
+  "title": "Do Dropshipping – best free UK dropshipping suppliers (Avasam, CJdropshipping, Syncee Starter, EPROLO)",
+  "url": "https://dodropshipping.com/best-free-uk-dropshipping-suppliers/",
+  "quality": "affiliate-driven review"
+ },
+ {
+  "id": "s36",
+  "title": "Trustpilot – CJdropshipping / Dropsure reviews (delivery slower than advertised; unfulfilled orders causing refunds and chargebacks)",
+  "url": "https://uk.trustpilot.com/review/cjdropshipping.com?page=5",
+  "quality": "customer reviews, anecdotal"
+ },
+ {
+  "id": "s37",
+  "title": "Not On The High Street – Jude River Design personalised mountain contour print (£16 listings; free personal message)",
+  "url": "https://www.notonthehighstreet.com/juderiverdesign/product/personalised-mountain-contour-print-hand-illustrated",
+  "quality": "competitor listing"
+ },
+ {
+  "id": "s38",
+  "title": "Harvey Maps – contour map prints (A4/A3; custom message £3 extra; ships within 3 business days)",
+  "url": "https://harveymaps.co.uk/acatalog/Contour-Print-Ben-Nevis-WHCPBN.html",
+  "quality": "competitor listing"
+ },
+ {
+  "id": "s39",
+  "title": "Mapelio – personalised Three Peaks map (from £30); framed Snowdon contour map (£48)",
+  "url": "https://mapelio.com/products/three-peaks-challenge-personalised-map",
+  "quality": "competitor listing"
+ },
+ {
+  "id": "s40",
+  "title": "AWS Open Data Registry – Terrain Tiles (elevation-tiles-prod, no account required)",
+  "url": "https://registry.opendata.aws/terrain-tiles",
+  "quality": "primary"
+ },
+ {
+  "id": "s41",
+  "title": "Tilezen Joerd – terrain tile attribution requirements",
+  "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "quality": "primary"
+ },
+ {
+  "id": "s42",
+  "title": "GOV.UK – data protection fee regime: tier 1 fee raised from £40 to £52",
+  "url": "https://www.gov.uk/government/consultations/data-protection-fee-regime-proposed-changes/outcome/data-protection-fee-regime-government-response",
+  "quality": "primary"
+ },
+ {
+  "id": "s43",
+  "title": "ClickPost – conversion statistics (organic search ~2.1–2.8%; organic social ~0.7%, citing Contentsquare)",
+  "url": "https://www.clickpost.ai/en-us/blog/ecommerce-conversion-rate-statistics",
+  "quality": "vendor blog citing third parties"
+ },
+ {
+  "id": "s44",
+  "title": "Lewis Silkin – UK consults on reform of the general product safety framework (June 2026)",
+  "url": "https://www.lewissilkin.com/en/insights/2026/06/01/uk-government-consults-on-proposals-to-reform-the-uks-general-product-safety-fra-102mzh8",
+  "quality": "law firm commentary"
+ },
+ {
+  "id": "s45",
+  "title": "Ideal Home – radiator reflectors; price cap expected to rise ~26% on 1 Jan 2027 (figure unconfirmed by Ofgem in our search)",
+  "url": "https://www.idealhome.co.uk/house-manual/energy-saving/lessons-i-learned-from-radiator-reflectors",
+  "quality": "consumer press"
+ },
+ {
+  "id": "s46",
+  "title": "eMarketer – health, personal care & beauty the fastest-growing UK ecommerce category (chart dated Nov 2023)",
+  "url": "https://www.emarketer.com/chart/266188/health-personal-care-beauty-fastest-growing-ecommerce-category-uk-millions-uk-health-personal-care-beauty-retail-ecommerce-sales-change-of-category-retail-sales-2021-2027",
+  "quality": "analyst, dated"
+ },
+ {
+  "id": "s47",
+  "title": "UK Pet Food / Dogster – UK pet spending £11.95bn in 2025",
+  "url": "https://www.dogster.com/statistics/pet-spending-statistics-uk",
+  "quality": "secondary"
+ },
+ {
+  "id": "s48",
+  "title": "Tilezen joerd – Terrain Tiles attribution and licence notes (read in full 2026-12-27)",
+  "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "quality": "primary (dataset maintainers)"
+ },
+ {
+  "id": "s49",
+  "title": "UK IPO Trade Mark Journal – TRIG BAGGING (UK00004208721), class 35 hillwalking souvenirs",
+  "url": "https://www.ipo.gov.uk/t-tmj/tm-journals/2025-029/UK00004208721.html",
+  "quality": "primary (official journal), found by web search"
+ },
+ {
+  "id": "s50",
+  "title": "National Park Print Shop – A3 fine art giclée printing £7, Royal Mail Tracked 24 £4.95",
+  "url": "https://nationalparkprintshop.com/products/a3-fine-art-giclee-printing",
+  "quality": "retail price list of a UK printer, from search snippet; not a print-on-demand API supplier"
+ }
 ]

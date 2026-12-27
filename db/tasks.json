@@ -35,18 +35,18 @@
  {
   "id": "t05",
   "title": "Read the elevation-data source licences in full and confirm commercial use",
-  "owner": "Assistant, then owner sign-off",
-  "status": "todo",
+  "owner": "Assistant",
+  "status": "done",
   "blocksLaunch": true,
-  "why": "The tiles are published as open data with attribution, but the upstream terms for UK coverage were not read end to end in this session."
+  "why": "Read the dataset's attribution and licence notes in full (s48). UK terrain is Environment Agency LIDAR under the Open Government Licence v3.0, which allows commercial use with attribution; EU-DEM requires the Copernicus credit line; SRTM is public domain with a requested credit. The exact credit lines are now on the credits page and inside every delivered file. Not legal advice: the owner should skim the credits page before launch."
  },
  {
   "id": "t06",
   "title": "Check 'Trig & Tarn' against the UK trade mark register and Companies House",
   "owner": "Owner",
-  "status": "todo",
+  "status": "partly done",
   "blocksLaunch": true,
-  "why": "Only a web search was done. Searching the register is free."
+  "why": "Web search (2026-12-27) found no trade mark or shop called \"Trig & Tarn\". The nearest thing found is a different name in the same niche: TRIG BAGGING (UK00004208721, class 35, hillwalking souvenirs; s49). A web search is not a register search: the owner should still search \"trig\" and \"tarn\" on the UK IPO register and Companies House (both free) before using the name."
  },
  {
   "id": "t07",
@@ -70,7 +70,7 @@
   "owner": "Assistant (needs Wikipedia or hills-database access)",
   "status": "partly done",
   "blocksLaunch": true,
-  "why": "32 of 36 heights confirmed against independent published sources by web search (db/verification.json). Still to confirm: Ben Nevis, Liathach main summit, Catbells, Roseberry Topping; Stac Pollaidh is listed as 612 m or 613 m depending on the source. Summit positions are cross-checked against elevation data only, apart from Sgùrr Alasdair, which was corrected. Wikipedia rate-limited this network and the hills database refuses automated requests, so finish this by hand against an OS map.",
+  "why": "34 of 36 heights confirmed against independent published sources (db/verification.json). Left: Roseberry Topping (320 m, not found in search results) and Stac Pollaidh (612 m or 613 m depending on source). Summit positions are cross-checked against elevation data only, apart from Sgùrr Alasdair, which was corrected. Finish by hand against an OS map.",
   "updated": "2026-12-25"
  },
  {
@@ -121,5 +121,13 @@
   "status": "todo",
   "blocksLaunch": false,
   "why": "Workflow files are in ops/github-workflows/. They need copying to .github/workflows/ and an ADMIN_TOKEN secret; free minutes apply on private repositories."
+ },
+ {
+  "id": "t16",
+  "title": "Connect a computer if you want the Cloudflare deploy run for you",
+  "owner": "Owner",
+  "status": "todo",
+  "blocksLaunch": false,
+  "why": "This cloud session cannot reach any computer: no folder is shared with it. Sharing the project folder from the Claude desktop app (Settings, Claude Code, Remote Control) would let the deploy commands run there, with the Cloudflare login done by the owner in their own browser."
  }
 ]

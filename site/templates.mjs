@@ -52,7 +52,7 @@ ${body}
       <p>Prints of British hills, plotted line by line from open elevation data and made to order.</p>
     </div>
     <nav aria-label="Shop"><p class="label">Shop</p><a href="/prints/">All prints</a><a href="/prints/?country=Scotland">Scotland</a><a href="/prints/?country=England">England</a><a href="/prints/?country=Wales">Wales</a></nav>
-    <nav aria-label="Read"><p class="label">Read</p><a href="/guides/how-the-prints-are-drawn/">How the prints are drawn</a><a href="/guides/hill-lists-explained/">Hill lists explained</a><a href="/guides/what-to-write-on-a-summit-print/">What to write on a print</a></nav>
+    <nav aria-label="Read"><p class="label">Read</p><a href="/guides/how-the-prints-are-drawn/">How the prints are drawn</a><a href="/guides/hill-lists-explained/">Hill lists explained</a><a href="/guides/gifts-for-munro-baggers/">Gifts for Munro baggers</a><a href="/guides/three-peaks-challenge-gifts/">Three Peaks gifts</a><a href="/guides/wainwright-completion-gifts/">Wainwright gifts</a><a href="/guides/what-to-write-on-a-summit-print/">What to write on a print</a></nav>
     <nav aria-label="Help"><p class="label">Help</p><a href="/help/">Help &amp; contact</a><a href="/delivery-returns/">Delivery &amp; returns</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/credits/">Data credits</a></nav>
   </div>
   <p class="label legal">© ${new Date().getFullYear()} ${esc(cfg.brand.name)} · ${esc(cfg.legal?.tradingLine || 'Trading details will be published here before the store opens')}</p>
@@ -96,7 +96,7 @@ export function home(cfg, products) {
     <label class="label" for="q">Hill name</label>
     <div class="finder-row"><input id="q" name="q" type="search" placeholder="Helvellyn, Tryfan, Schiehallion…" autocomplete="off"><button class="btn" type="submit">Search</button></div>
   </form>
-  <p class="chips">${regions.map(r => `<a class="chip" href="/prints/?region=${encodeURIComponent(r)}">${esc(r)}</a>`).join('')}</p>
+  <p class="chips">${AREAS.map(a => `<a class="chip" href="/areas/${a.slug}/">${esc(a.name)}</a>`).join('')}${regions.filter(r => !AREAS.some(a => a.name === r)).map(r => `<a class="chip" href="/prints/?region=${encodeURIComponent(r)}">${esc(r)}</a>`).join('')}</p>
 </section>
 
 <section aria-labelledby="feat-h">
@@ -281,9 +281,24 @@ export function help(cfg) {
     jsonld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] });
 }
 
-export const article = (cfg, { slug, title, desc, label, html, dir = 'guides' }) => layout(cfg, { title, desc, path: dir ? `/${dir}/${slug}/` : `/${slug}/`, page: 'article',
-  body: `<article class="prose"><p class="label">${esc(label)}</p><h1>${esc(title)}</h1>${html}</article>`,
+export const article = (cfg, { slug, title, desc, label, html, dir = 'guides', cards = [] }) => layout(cfg, { title, desc, path: dir ? `/${dir}/${slug}/` : `/${slug}/`, page: 'article', wide: cards.length > 0,
+  body: `<article class="prose"><p class="label">${esc(label)}</p><h1>${esc(title)}</h1>${html}</article>${cards.length ? `<div class="grid">${cards.map(p => card(p, cfg)).join('')}</div><p class="cta-row"><a class="btn" href="/prints/">See all prints</a></p>` : ''}`,
   jsonld: dir === 'guides' ? [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, author: { '@type': 'Organization', name: cfg.brand.name }, publisher: { '@type': 'Organization', name: cfg.brand.name } }] : [] });
+
+export const AREAS = [
+  { slug: 'lake-district', name: 'Lake District', title: 'Lake District prints', match: p => p.region === 'Lake District', intro: 'The fells of Cumbria, from Scafell Pike, the highest ground in England, down to Catbells above Derwentwater. All of these are Wainwrights.' },
+  { slug: 'eryri-snowdonia', name: 'Eryri (Snowdonia)', title: 'Eryri (Snowdonia) prints', match: p => p.region.startsWith('Eryri'), intro: 'The mountains of north-west Wales: Yr Wyddfa and the Glyderau, Tryfan above the Ogwen valley, Cadair Idris in the south and Cnicht above Croesor.' },
+  { slug: 'scottish-highlands-and-islands', name: 'Scottish Highlands & Islands', title: 'Scottish mountain prints', match: p => p.country === 'Scotland', intro: 'Munros, Corbetts and the odd-shaped hills of the far north-west, from Ben Nevis and Glen Coe to Skye, Arran, Torridon and Assynt.' },
+  { slug: 'yorkshire-dales-and-peak-district', name: 'Yorkshire Dales & Peak District', title: 'Yorkshire Three Peaks and Peak District prints', match: p => ['Yorkshire Dales', 'Peak District', 'North York Moors'].includes(p.region), intro: 'The Yorkshire Three Peaks, Kinder Scout and Mam Tor in the Dark Peak, and Roseberry Topping on the edge of the North York Moors.' },
+];
+export function area(cfg, a, products) {
+  const list = products.filter(a.match).sort((x, y) => y.heightM - x.heightM);
+  const body = `<div class="page-head"><p class="label">Area sheet</p><h1>${esc(a.title)}</h1><p class="lede">${esc(a.intro)}</p><p>${list.length} hills, each as a ridgeline or contour print in five colourways, with a line underneath for your own date.</p></div>
+<div class="grid">${list.map((p, i) => card(p, cfg, i > 3)).join('')}</div>
+<p class="cta-row"><a class="btn" href="/prints/">All prints</a><a class="btn btn-ghost" href="/help/#contact">Ask for a hill that isn't here</a></p>`;
+  return layout(cfg, { title: `${a.title} — ridgeline and contour`, desc: `${list.length} data-drawn prints of hills in ${a.name}: ${list.slice(0, 5).map(p => p.name).join(', ')} and more. Add your own summit date.`, path: `/areas/${a.slug}/`, page: 'area', body, wide: true,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${cfg.brand.domain}/prints/${p.slug}/`, name: p.name })) }] });
+}
 
 export const notFound = cfg => layout(cfg, { title: 'Off the map', desc: 'Page not found.', path: '/404', page: 'notfound', noindex: true, body: `<div class="page-head"><p class="label">404 · No such sheet</p><h1>You've walked off the edge of the map.</h1><p class="lede">That page doesn't exist. The hills are this way.</p><p><a class="btn btn-accent" href="/prints/">Browse the prints</a></p></div>` });
 

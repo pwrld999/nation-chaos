@@ -130,5 +130,15 @@
    "Stock lifestyle photos"
   ],
   "why": "Showing a print in a setting it has never been in would mislead buyers about a product nobody has yet held."
+ },
+ {
+  "id": "d12",
+  "date": "2026-12-27",
+  "title": "Credit the elevation data on the site and inside every file sold",
+  "decision": "The credits page carries each source's required wording, and every delivered SVG has the same credit in its description. The prints are labelled as pictures, not maps.",
+  "alternatives": [
+   "Credit on the website only"
+  ],
+  "why": "The Open Government Licence and Copernicus terms require attribution wherever the data is used; a file that leaves the site should still carry it."
  }
 ]

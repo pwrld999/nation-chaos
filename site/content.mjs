@@ -38,6 +38,40 @@ export const guides = cfg => [
 <h2>Before you order</h2>
 <ul><li>It's printed exactly as you type it, so check spellings, especially Gaelic and Welsh names.</li><li>Leave it blank if you'd rather. The print stands up without it.</li><li>If you spot a mistake after ordering, <a href="/help/#contact">tell us straight away</a>. We can change it until it goes to print.</li></ul>
 <p><a class="btn" href="/prints/">Choose a print</a></p>` },
+ { slug: 'gifts-for-munro-baggers', label: 'Guide · Gifts', title: 'Gifts for Munro baggers', desc: 'What to give someone working through the Munros: useful kit, the right books, and a print of the hill that mattered most.', pick: p => p.classes.includes('Munro'), html: `
+<p class="lede">Someone working through the 282 Munros already owns boots and a waterproof. The gifts that land are the ones that show you know which hills they've done.</p>
+<h2>Find out which hill, quietly</h2>
+<p>Every bagger has a few that stand out: the first, the hardest, the one in the worst weather, the one they finished on. Ask a walking partner, look at their photos, or check the list they keep. A gift tied to that hill beats anything generic.</p>
+<h2>Things that get used</h2>
+<ul><li><b>The right map.</b> A paper map of the area they're heading to next. Check the sheet number against the hills they have left.</li><li><b>A log book.</b> Plenty of baggers still keep one by hand, with dates, companions and conditions.</li><li><b>Dry socks and a flask.</b> Dull, and always welcome.</li><li><b>A night somewhere near the hill.</b> A bunkhouse or bothy trip saves a long drive before a long day.</li></ul>
+<h2>Something for the wall</h2>
+<p>A print of one particular Munro works when it carries the detail that makes it theirs: the date, who was there, which number it was. Our prints are drawn from elevation data and have a line underneath for exactly that. If you don't know the date, leave it off rather than guess.</p>
+<h2>For a completion</h2>
+<p>Finishing all 282 is a big day, often years in the making, and there's usually a party on the last summit. The final Munro is the obvious print. Write the number on it: <i>282 of 282</i>.</p>
+<h2>What to avoid</h2>
+<ul><li>Anything that assumes a hill they haven't climbed yet. Some people would rather not be given the summit before they've earned it.</li><li>Kit in a size or fit you're guessing at.</li></ul>
+<h2>Munros we've drawn</h2>` },
+ { slug: 'three-peaks-challenge-gifts', label: 'Guide · Gifts', title: 'Gifts for someone who has done the Three Peaks', desc: 'Ideas to mark a National Three Peaks or Yorkshire Three Peaks challenge: what to give, what to write, and which hills are which.', pick: p => ['ben-nevis', 'scafell-pike', 'yr-wyddfa', 'ingleborough', 'pen-y-ghent', 'whernside'].includes(p.slug), html: `
+<p class="lede">There are two well-known Three Peaks challenges in Britain, and it's worth knowing which one they did before you buy anything.</p>
+<h2>Which Three Peaks?</h2>
+<ul><li><b>National Three Peaks:</b> Ben Nevis, Scafell Pike and Yr Wyddfa (Snowdon), the highest points of Scotland, England and Wales. Often attempted inside 24 hours, driving included.</li><li><b>Yorkshire Three Peaks:</b> Pen-y-ghent, Whernside and Ingleborough in one circular walk of about 24 miles, usually aimed at under 12 hours.</li></ul>
+<h2>Mark the number that mattered</h2>
+<p>Most people remember their time to the minute. If they did it for charity, they remember the total raised too. Either belongs on whatever you give them: <i>Three Peaks · 23 hours 41 minutes</i> fits comfortably on the line under one of our prints.</p>
+<h2>One print or three?</h2>
+<p>A set of three in the same colourway hangs well in a row. If you're buying one, pick the hill they talk about most, which is usually the one that hurt. For the National challenge that's often Scafell Pike, climbed in the dark.</p>
+<h2>Other ideas</h2>
+<ul><li>A framed photo from the day, with the route map beside it.</li><li>A donation to the charity they walked for, or to the mountain rescue team that covers one of the hills.</li><li>The map sheets for the three hills, for the next visit when there's time to look around.</li></ul>
+<h2>The six hills</h2>` },
+ { slug: 'wainwright-completion-gifts', label: 'Guide · Gifts', title: 'Gifts for finishing the Wainwrights', desc: 'How to mark someone completing all 214 Wainwright fells in the Lake District, and gift ideas for those still working through them.', pick: p => p.classes.includes('Wainwright'), html: `
+<p class="lede">The Wainwrights are the 214 Lake District fells described in Alfred Wainwright's seven Pictorial Guides. Working through them takes most people years.</p>
+<h2>For someone still going</h2>
+<ul><li><b>The guide for the area they're on.</b> The seven books cover the Eastern, Far Eastern, Central, Southern, Northern, North Western and Western Fells. Find out which they already have.</li><li><b>A tick-list or log.</b> Somewhere to record each fell with the date.</li><li><b>A print of a favourite so far.</b> Helvellyn by the edges, Blencathra, Great Gable: most people have one they'd climb again tomorrow.</li></ul>
+<h2>For a completion</h2>
+<p>The last fell is chosen with care, often an easy one so friends and family can come along. That's the print to give, with the count on it: <i>Wainwright 214 of 214</i> and the date.</p>
+<p>If you don't know which fell they're finishing on, ask someone who'll be there. Guessing wrong is worse than waiting a week.</p>
+<h2>A note on small fells</h2>
+<p>Low fells such as Catbells look gentler on paper than the big ones, because there's less height to draw. We frame smaller hills more tightly so their shape still reads. If the fell you want isn't in the range yet, <a href="/help/#contact">ask us</a>: every print is drawn from data, so we can usually add one.</p>
+<h2>Wainwrights we've drawn</h2>` },
 ];
 
 const legalName = cfg => cfg.legal?.tradingLine ? cfg.legal.tradingLine : '<mark>[Owner’s legal name and geographic address: required by law before the store takes orders]</mark>';
@@ -75,8 +109,9 @@ export const policies = cfg => [
 <h2>Law</h2><p>These terms are governed by the law of England and Wales, without affecting the rights of consumers living elsewhere in the UK.</p>` },
  { slug: 'credits', label: 'Colophon', title: 'Data credits', desc: 'Sources and licences for the elevation data, hill data and typefaces used by Trig & Tarn.', html: `
 <h2>Elevation data</h2>
-<p>Terrain is sampled from the Terrain Tiles dataset hosted on the Registry of Open Data on AWS, originally assembled by Mapzen. For Britain and Ireland the underlying sources include:</p>
-<ul><li>SRTM elevation data courtesy of NASA and the U.S. Geological Survey.</li><li>EU-DEM, produced using Copernicus data and information funded by the European Union.</li><li>Other national datasets listed in the Terrain Tiles attribution notice.</li></ul>
+<p>Terrain is sampled from the Terrain Tiles dataset on the Registry of Open Data on AWS, originally assembled by Mapzen. For Britain and Ireland it draws on the sources below, credited in the form each asks for:</p>
+<ul><li>United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved. Used under the Open Government Licence v3.0.</li><li>Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers.</li><li>SRTM terrain data courtesy of the U.S. Geological Survey.</li><li>Global ETOPO1 terrain data: U.S. National Oceanic and Atmospheric Administration.</li><li>Mapzen, for assembling the tiles.</li></ul>
+<p>Heights are exaggerated in the drawings and the data has limits: sharp ridges are blunted at this resolution. The prints are pictures, not maps, and should never be used for navigation.</p>
 <h2>Hill names, heights and positions</h2><p>Compiled by us and checked against published values. Grid references are calculated from coordinates.</p>
 <h2>Typefaces</h2><p>Fraunces, Hanken Grotesk and IBM Plex Mono, all under the SIL Open Font License and served from this site.</p>` },
 ];
