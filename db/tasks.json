@@ -11,9 +11,10 @@
   "id": "t02",
   "title": "Reconnect GitHub so work can be pushed",
   "owner": "Owner",
-  "status": "blocked",
+  "status": "done",
   "blocksLaunch": false,
-  "why": "The Claude GitHub App has no access to the repository; commits exist only in the build session until this is fixed."
+  "why": "GitHub reconnected on 2026-12-27; all work is pushed to the branch claude/gallant-mccarthy-miuwvb.",
+  "updated": "2026-12-27"
  },
  {
   "id": "t03",

@@ -1,6 +1,6 @@
 # Progress file
 
-Last updated: 2026-12-25. Read this first when resuming.
+Last updated: 2026-12-27. Read this first when resuming.
 
 ## One-paragraph state
 
@@ -23,7 +23,6 @@ The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of
 
 | Item | Reason |
 |---|---|
-| Push to GitHub | Refused (HTTP 403): the Claude GitHub App cannot write to the repository. Work is committed locally on `claude/gallant-mccarthy-miuwvb`. |
 | Live trend readings | Google Trends UK now works (10 trending terms on 2026-12-25, none about hills). Wikipedia page views are rate-limited for this network (HTTP 429). Behind this proxy, run automation with `NODE_USE_ENV_PROXY=1`. |
 | Live competitor prices | Competitor sites are not on the network allowlist. Prices on file come from search results on 2026-12-25. |
 | Hill heights fully verified | 32 of 36 confirmed by web search against independent sources (`db/verification.json`). Not yet confirmed: Ben Nevis, Liathach, Catbells, Roseberry Topping; Stac Pollaidh is 612 m or 613 m depending on source. Summit positions are checked against elevation data only. |
@@ -34,13 +33,12 @@ The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of
 ## Waiting on the owner (nothing proceeds without these)
 
 1. **Approve the direction** (t01): hill prints, print-on-demand plus digital.
-2. **Reconnect GitHub** (t02) so the work can be pushed.
-3. **Cloudflare account and preview deploy** (t10): free; steps in README.
-4. **Print-on-demand account and real quotes** (t03): free to open; replaces the cost estimates.
-5. **Stripe account** (t04): free to open; needs identity and bank details, which only the owner can give.
-6. **Legal basics** (t06, t07, t08): trade mark register check, trading name and address for the site, ICO fee self-assessment (may cost £52 a year).
-7. **Sample prints** (t11): costs money, so outside the £0 rule. Owner's call.
-8. **Approve marketing drafts and create social accounts** (t12).
+2. **Cloudflare account and preview deploy** (t10): free; steps in README.
+3. **Print-on-demand account and real quotes** (t03): free to open; replaces the cost estimates.
+4. **Stripe account** (t04): free to open; needs identity and bank details, which only the owner can give.
+5. **Legal basics** (t06, t07, t08): trade mark register check, trading name and address for the site, ICO fee self-assessment (may cost £52 a year).
+6. **Sample prints** (t11): costs money, so outside the £0 rule. Owner's call.
+7. **Approve marketing drafts and create social accounts** (t12).
 
 Full list with reasons: `npm run db list tasks`.
 
@@ -73,3 +71,4 @@ Next work that needs no approval, in order:
 |---|---|
 | 2026-12-25 | Research; brand, artwork pipeline and catalogue; storefront; API and order system; admin dashboard; automation; marketing drafts and assets; tests; docs. Push blocked. |
 | 2026-12-25 | Network opened for Wikipedia, Wikimedia, Google Trends, hill-bagging.co.uk. Live trend scan run. 32 hill heights confirmed by search; Sgùrr Alasdair position corrected. |
+| 2026-12-27 | GitHub reconnected; all work pushed to `claude/gallant-mccarthy-miuwvb`. |
