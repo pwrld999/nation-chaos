@@ -378,7 +378,9 @@ def write_report(R: dict):
       "result, not the best back-test, to be clearly positive after costs.")
     A("3. If the aim is income, a trading bot is the wrong tool at small account sizes. Even a good systematic "
       "strategy earns a modest percentage with deep drawdowns; the pounds only get large when the account is large.")
-    A("4. Re-run this file whenever you like: `python3 trading/edge_study.py`. It downloads fresh data and rewrites this report.\n")
+    A("4. A second test spreads a slower rule across currencies, oil and share indices: see `TREND_REPORT.md`. "
+      "It does better than this one, about break-even, and `HANDOFF.md` says how to move it into the bot.")
+    A("5. Re-run this file whenever you like: `python3 trading/edge_study.py`. It downloads fresh data and rewrites this report.\n")
 
     A("## Method\n")
     A(f"- Signal at the close of day t; traded at the close of day t+1; earns from t+1 to t+2.")

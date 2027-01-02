@@ -82,7 +82,8 @@ No rule tested here turns a small account into £5,000 a month. That is not a fl
 1. Keep it on the demo account. The engineering (order safety, reconciliation, risk limits) is worth finishing; the strategy has no demonstrated edge, so real money would be a bet, not an income.
 2. Before any live trading, run the bot's own replay and walk-forward screens on the broker's real history for the exact symbols and bar size it trades, with the broker's real spread and swap. Require the walk-forward result, not the best back-test, to be clearly positive after costs.
 3. If the aim is income, a trading bot is the wrong tool at small account sizes. Even a good systematic strategy earns a modest percentage with deep drawdowns; the pounds only get large when the account is large.
-4. Re-run this file whenever you like: `python3 trading/edge_study.py`. It downloads fresh data and rewrites this report.
+4. A second test spreads a slower rule across currencies, oil and share indices: see `TREND_REPORT.md`. It does better than this one, about break-even, and `HANDOFF.md` says how to move it into the bot.
+5. Re-run this file whenever you like: `python3 trading/edge_study.py`. It downloads fresh data and rewrites this report.
 
 ## Method
 
