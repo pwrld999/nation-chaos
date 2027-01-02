@@ -1,6 +1,8 @@
 // Page templates. Plain template literals: no framework, no client-side rendering for content that search engines need.
 import { COLOURWAYS, STYLES } from '../art/render.mjs';
 
+const LIST_STYLE = 'ticklist', ALL_STYLES = { ...STYLES, [LIST_STYLE]: 'Tick-list poster' }; // the basket and order pages label lines by style
+
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const money = p => '£' + (p % 100 === 0 ? String(p / 100) : (p / 100).toFixed(2));
 const trig = `<svg class="trig" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="14.2" r="1.7" fill="currentColor"/></svg>`;
@@ -8,7 +10,7 @@ const trig = `<svg class="trig" viewBox="0 0 24 24" aria-hidden="true"><path d="
 export function layout(cfg, { title, desc, path, body, page, jsonld = [], image, noindex = false, wide = false }) {
   const url = cfg.brand.domain + path, test = cfg.mode !== 'live';
   const full = title.includes(cfg.brand.name) ? title : `${title} | ${cfg.brand.name}`;
-  const clientCfg = { mode: cfg.mode, formats: cfg.formats.map(({ id, name, detail, price, ship }) => ({ id, name, detail, price, ship })), shipping: { flat: cfg.shipping.flat, freeOver: cfg.shipping.freeOver }, personalMax: cfg.personalMax, colourways: COLOURWAYS, styles: STYLES };
+  const clientCfg = { mode: cfg.mode, formats: cfg.formats.map(({ id, name, detail, price, ship }) => ({ id, name, detail, price, ship })), shipping: { flat: cfg.shipping.flat, freeOver: cfg.shipping.freeOver }, personalMax: cfg.personalMax, colourways: COLOURWAYS, styles: ALL_STYLES };
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -71,7 +73,21 @@ export const card = (p, cfg, lazy = true) => `<a class="card" href="/prints/${p.
   <span class="card-price">from ${money(Math.min(...cfg.formats.map(f => f.price)))}</span>
 </a>`;
 
-export function home(cfg, products) {
+const listFormats = (cfg, l) => cfg.formats.filter(f => l.formats.includes(f.id));
+export const listCard = (l, cfg, lazy = true) => `<a class="card" href="/prints/${l.slug}/">
+  <img src="/art/thumb/${l.slug}.svg" alt="${esc(`${l.name} tick-list poster`)}" width="500" height="707"${lazy ? ' loading="lazy"' : ''}>
+  <span class="card-name">${esc(l.name)}</span>
+  <span class="label">${l.count} hills to tick off · ${esc(l.region)}</span>
+  <span class="card-price">from ${money(Math.min(...listFormats(cfg, l).map(f => f.price)))}</span>
+</a>`;
+const listSection = (cfg, lists, id) => lists.length ? `
+<section aria-labelledby="${id}">
+  <div class="section-head"><h2 id="${id}">Tick-list posters</h2></div>
+  <p>A whole hill list on one sheet, with a circle beside every summit to fill in as you go. ${lists.map(l => `${esc(l.name)}: ${l.count}`).join('. ')}.</p>
+  <div class="grid">${lists.map(l => listCard(l, cfg)).join('')}</div>
+</section>` : '';
+
+export function home(cfg, products, lists = []) {
   const pick = slugs => slugs.map(s => products.find(p => p.slug === s)).filter(Boolean);
   const featured = pick(['ben-nevis', 'helvellyn', 'yr-wyddfa', 'suilven', 'scafell-pike', 'tryfan', 'buachaille-etive-mor', 'pen-y-fan']);
   const regions = [...new Set(products.map(p => p.region))];
@@ -104,6 +120,8 @@ export function home(cfg, products) {
   <div class="grid">${featured.map(p => card(p, cfg)).join('')}</div>
 </section>
 
+${listSection(cfg, lists, 'lists-h')}
+
 <section class="steps" aria-labelledby="steps-h">
   <h2 id="steps-h">Three choices, one print</h2>
   <ol>
@@ -125,7 +143,7 @@ export function home(cfg, products) {
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Organization', name: cfg.brand.name, url: cfg.brand.domain, logo: cfg.brand.domain + '/assets/favicon.svg' }, { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.brand.name, url: cfg.brand.domain, potentialAction: { '@type': 'SearchAction', target: cfg.brand.domain + '/prints/?q={search_term_string}', 'query-input': 'required name=search_term_string' } }] });
 }
 
-export function collection(cfg, products) {
+export function collection(cfg, products, lists = []) {
   const countries = [...new Set(products.map(p => p.country))], regions = [...new Set(products.map(p => p.region))].sort();
   const classes = [...new Set(products.flatMap(p => p.classes))].sort();
   const opt = (v, l = v) => `<option value="${esc(v)}">${esc(l)}</option>`;
@@ -149,9 +167,10 @@ export function collection(cfg, products) {
   <h2>No hill by that name yet</h2>
   <p>We add hills on request. Tell us which one and we'll check the elevation data is good enough to do it justice.</p>
   <p><a class="btn" href="/help/#contact">Ask for a hill</a> <button class="btn btn-ghost" type="button" id="clear-filters">Clear filters</button></p>
-</div>`;
+</div>
+${listSection(cfg, lists, 'lists-h')}`;
   return layout(cfg, { title: 'Prints of British hills — ridgeline and contour', desc: `Browse ${products.length} data-drawn prints of British hills: Munros, Wainwrights, the Welsh 3000s and the Yorkshire Three Peaks. Filter by area, height and hill list.`, path: '/prints/', page: 'collection', body, wide: true,
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${cfg.brand.domain}/prints/${p.slug}/`, name: p.name })) }] });
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [...products, ...lists].map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${cfg.brand.domain}/prints/${p.slug}/`, name: p.name })) }] });
 }
 
 export function product(cfg, p, products, inlineSvg) {
@@ -213,6 +232,70 @@ export function product(cfg, p, products, inlineSvg) {
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} print`, description: desc, image: `${cfg.brand.domain}/assets/og/${p.slug}.jpg`, sku: `TT-${p.slug}`, brand: { '@type': 'Brand', name: cfg.brand.name }, category: 'Posters, Prints & Visual Artwork',
       offers: { '@type': 'AggregateOffer', priceCurrency: 'GBP', lowPrice: (low / 100).toFixed(2), highPrice: (high / 100).toFixed(2), offerCount: cfg.formats.length, availability: 'https://schema.org/' + (cfg.mode === 'live' ? 'InStock' : 'PreOrder'), url: `${cfg.brand.domain}/prints/${p.slug}/` } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Prints', item: cfg.brand.domain + '/prints/' }, { '@type': 'ListItem', position: 2, name: p.name, item: `${cfg.brand.domain}/prints/${p.slug}/` }] }] });
+}
+
+/** Product page for a tick-list poster. Same form and hooks as a hill print, with one fixed view. */
+export function listProduct(cfg, l, products, inlineSvg) {
+  const formats = listFormats(cfg, l), def = formats.find(f => f.id === cfg.defaultFormat) || formats[0];
+  const low = Math.min(...formats.map(f => f.price)), high = Math.max(...formats.map(f => f.price));
+  const singular = l.name.replace(/^The /, '').replace(/s$/, ''), related = products.filter(p => p.classes.includes(singular)).sort((a, b) => b.heightM - a.heightM).slice(0, 4);
+  const pt = mm => (mm / 0.3528).toFixed(1).replace(/\.0$/, ''), sizes = formats.filter(f => f.ship).map(f => `${f.name.replace(' print', '')}: ${l.textMm[f.id]} mm (${pt(l.textMm[f.id])} pt)`).join(' · ');
+  const smallest = formats.filter(f => f.ship)[0];
+  const desc = `${l.name} tick-list poster: all ${l.count} hills with a circle to fill in, heights in metres and a location map. Five colourways, your own line underneath. From ${money(low)}.`;
+  const body = `
+<nav class="crumbs label" aria-label="Breadcrumb"><a href="/prints/">Prints</a> / <a href="/prints/#lists-h">Tick-list posters</a> / <span>${esc(l.name)}</span></nav>
+<div class="pdp">
+  <div class="pdp-art">
+    <div class="poster" id="poster" data-slug="${l.slug}">${inlineSvg}</div>
+    <p class="label art-note">Preview mark is removed from your print · Tick list</p>
+  </div>
+  <div class="pdp-buy">
+    <h1>${esc(l.name)} tick-list poster</h1>
+    <p class="alt">${esc(l.definition)}</p>
+    <p class="label facts">${l.count} hills · ${l.lowest.heightM.toLocaleString('en-GB')} m to ${l.highest.heightM.toLocaleString('en-GB')} m · ${esc(l.region)}</p>
+    <p class="blurb">Every one of the ${l.count}, from ${esc(l.highest.name)} down to ${esc(l.lowest.name)}, each with an empty circle to fill in once you've stood on top. Names and heights are set in ${l.groups} groups${l.hasMap ? ', with a small map showing where the hills are' : ''}.</p>
+
+    <form id="buy" novalidate>
+      <input type="hidden" name="style" value="${LIST_STYLE}">
+      <fieldset class="swatches"><legend class="label">Colourway · <span id="cw-name">${COLOURWAYS[l.cw].name}</span></legend>
+        ${cfg.colourOrder.map(id => `<label title="${esc(COLOURWAYS[id].name)}"><input type="radio" name="cw" value="${id}"${id === l.cw ? ' checked' : ''}><span class="swatch" style="--a:${COLOURWAYS[id].bg};--b:${COLOURWAYS[id].ink}"></span><span class="vh">${esc(COLOURWAYS[id].name)}</span></label>`).join('')}
+      </fieldset>
+      <fieldset class="formats"><legend class="label">Format</legend>
+        ${formats.map(f => `<label><input type="radio" name="format" value="${f.id}"${f.id === def.id ? ' checked' : ''}><span class="f-name">${esc(f.name)}<small>${esc(f.id === 'digital' && smallest && smallest.id !== 'a4' ? `Print-ready file, yours to print at ${smallest.name.replace(' print', '')} or A2` : f.detail)}</small></span><span class="f-price">${money(f.price)}</span></label>`).join('')}
+      </fieldset>
+      <div class="field personal">
+        <label class="label" for="personal">Your line <span class="opt">optional · free</span></label>
+        <input id="personal" name="personal" type="text" maxlength="${cfg.personalMax}" placeholder="Started on Ben Lomond, May 2019" autocomplete="off">
+        <p class="hint"><span id="personal-count">0</span>/${cfg.personalMax} · Printed exactly as typed, so check the spelling.</p>
+        <p class="chips small">${[`${l.count} to go`, `The ${singular}s · started 2026`, `${l.count} of ${l.count} · 14 June 2026`, "Dad's round"].map(t => `<button type="button" class="chip" data-fill="${esc(t)}">${esc(t)}</button>`).join('')}</p>
+      </div>
+      <div class="buybar">
+        <p class="price" aria-live="polite"><span id="price">${money(def.price)}</span> <small id="price-note">${def.ship ? `+ ${money(cfg.shipping.flat)} UK delivery, free over ${money(cfg.shipping.freeOver)}` : 'Instant download · no delivery charge'}</small></p>
+        <button class="btn btn-accent" type="submit">Add to basket</button>
+      </div>
+      <p class="added" id="added" role="status" hidden>Added. <a href="/basket/">View basket</a></p>
+    </form>
+
+    <details open><summary>What you get</summary>
+      <ul>
+        <li><b>Print:</b> ${esc(cfg.paperSpec)} Unframed, in standard A sizes that fit off-the-shelf frames.</li>
+        <li><b>Digital:</b> a vector file with fonts embedded, plus a one-click PNG at A3, 300 dpi. Print it yourself or take it to a print shop. For personal use.</li>
+        <li><b>How big the writing is:</b> hill names are set at ${esc(sizes)}.${l.formats.includes('a4') ? '' : ` With ${l.count} names on the sheet, A4 would be too small to read comfortably, so it isn't offered.`}</li>
+        <li>The circles are open outlines. Whether pen or pencil takes well depends on the paper, which we have not yet been able to test on a real print.</li>
+      </ul>
+    </details>
+    <details><summary>Delivery</summary><p>${esc(cfg.shipping.leadTime)} UK addresses only for now. ${money(cfg.shipping.flat)} per order, free over ${money(cfg.shipping.freeOver)}. Digital files are available from your order page straight after checkout.</p><p><a href="/delivery-returns/">Delivery &amp; returns in full</a></p></details>
+    <details><summary>About this list</summary><p>Names, heights and grouping are taken from the Database of British and Irish Hills as reproduced in Wikipedia's <a href="${esc(l.source.url)}" rel="noopener">${esc(l.source.title.replace(' (English Wikipedia)', ''))}</a>, read on ${new Date(l.source.retrieved + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. ${esc(l.groupLabel.replace(' · ', ', '))}. Heights are rounded to the nearest metre. Hill lists are revised when summits are resurveyed, so a poster is right as of that date and is not a navigation aid. <a href="/credits/">Data credits</a>.</p></details>
+  </div>
+</div>
+${related.length ? `<section aria-labelledby="rel-h"><div class="section-head"><h2 id="rel-h">${esc(singular)}s drawn one at a time</h2><a class="more" href="/prints/?list=${encodeURIComponent(singular)}">All ${esc(singular)} prints</a></div>
+<div class="grid">${related.map(r => card(r, cfg)).join('')}</div></section>` : ''}
+<script id="product-data" type="application/json">${JSON.stringify({ slug: l.slug, name: l.name, cw: l.cw, kind: 'list' })}</script>`;
+  const image = `/assets/og/${l.hasOg ? l.slug : 'home'}.jpg`;
+  return layout(cfg, { title: `${l.name} tick-list poster — all ${l.count} to fill in`, desc, path: `/prints/${l.slug}/`, page: 'product', body, wide: true, image,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${l.name} tick-list poster`, description: desc, image: cfg.brand.domain + image, sku: `TT-${l.slug}`, brand: { '@type': 'Brand', name: cfg.brand.name }, category: 'Posters, Prints & Visual Artwork',
+      offers: { '@type': 'AggregateOffer', priceCurrency: 'GBP', lowPrice: (low / 100).toFixed(2), highPrice: (high / 100).toFixed(2), offerCount: formats.length, availability: 'https://schema.org/' + (cfg.mode === 'live' ? 'InStock' : 'PreOrder'), url: `${cfg.brand.domain}/prints/${l.slug}/` } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Prints', item: cfg.brand.domain + '/prints/' }, { '@type': 'ListItem', position: 2, name: `${l.name} tick-list poster`, item: `${cfg.brand.domain}/prints/${l.slug}/` }] }] });
 }
 
 export const basket = cfg => layout(cfg, { title: 'Your basket', desc: 'Your basket.', path: '/basket/', page: 'basket', noindex: true, body: `

@@ -12,6 +12,9 @@
     "test": "node --test --disable-warning=ExperimentalWarning tests/*.test.mjs",
     "e2e": "node --disable-warning=ExperimentalWarning tests/e2e/run.mjs",
     "weekly": "node automation/weekly.mjs",
-    "db": "node scripts/bizdb.mjs"
+    "db": "node scripts/bizdb.mjs",
+    "lists": "node scripts/build-lists.mjs",
+    "pack": "node automation/listing-pack.mjs",
+    "study": "python3 trading/edge_study.py"
   }
 }

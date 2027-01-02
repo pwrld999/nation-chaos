@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { root, config, peaks, arg } from './lib.mjs';
 import { chromium } from '../tests/e2e/pw.mjs';
 import { renderPoster, COLOURWAYS } from '../art/render.mjs';
+import { renderTickList } from '../art/ticklist.mjs';
 import { decodeGrid } from '../art/terrain.mjs';
 
 const cfg = config(), all = peaks();
@@ -30,6 +31,12 @@ if (arg('og')) {
     const cw = cfg.thumbCycle[i % cfg.thumbCycle.length], svg = renderPoster(p, grid(p.slug), { style: 'ridgeline', colourway: cw, sheet: i + 1 });
     const size = Math.min(84, 1150 / p.name.length + 20);
     await shot(page(`<div style="display:flex;height:630px;align-items:center;gap:70px;padding:0 80px" class="gridbg"><div class="poster" style="width:392px;flex:none">${svg}</div><div><p class="mono" style="font-size:19px;color:#D8492B">Trig &amp; Tarn</p><h1 style="font:600 ${size}px/1.05 Fraunces;letter-spacing:-.02em;margin:18px 0 22px">${esc(p.name)}</h1><p class="mono" style="font-size:19px">${p.heightM.toLocaleString('en-GB')} m · ${esc(p.region)}</p><p style="font:400 30px/1.35 Fraunces;margin-top:34px;color:#4B554F">Ridgeline &amp; contour prints, drawn from elevation data. From ${from}.</p></div></div>`), 1200, 630, `${root}site/assets/og/${p.slug}.jpg`); made++;
+  }
+  // tick-list posters
+  const listDir = root + 'catalog/lists/';
+  for (const [i, f] of (existsSync(listDir) ? readdirSync(listDir).filter(f => f.endsWith('.json')).sort() : []).entries()) {
+    const l = JSON.parse(readFileSync(listDir + f, 'utf8')), svg = renderTickList(l, { colourway: l.cw || cfg.thumbCycle[i % cfg.thumbCycle.length] });
+    await shot(page(`<div style="display:flex;height:630px;align-items:center;gap:70px;padding:0 80px" class="gridbg"><div class="poster" style="width:392px;flex:none">${svg}</div><div><p class="mono" style="font-size:19px;color:#D8492B">Trig &amp; Tarn</p><h1 style="font:600 ${Math.min(84, 1150 / l.name.length + 20)}px/1.05 Fraunces;letter-spacing:-.02em;margin:18px 0 22px">${esc(l.name)}</h1><p class="mono" style="font-size:19px">${l.count} hills · ${esc(l.region)}</p><p style="font:400 30px/1.35 Fraunces;margin-top:34px;color:#4B554F">A tick-list poster with a circle to fill in for every summit. From ${from}.</p></div></div>`), 1200, 630, `${root}site/assets/og/${l.slug}.jpg`); made++;
   }
   const fan = ['suilven', 'ben-nevis', 'helvellyn'].map((s, i) => `<div class="poster" style="width:300px;position:absolute;left:${60 + i * 190}px;top:${[130, 70, 120][i]}px;transform:rotate(${[-6, 0, 6][i]}deg);z-index:${i === 1 ? 2 : 1}">${renderPoster(all.find(p => p.slug === s), grid(s), { colourway: ['moss', 'ink', 'dusk'][i], detail: 'thumb' })}</div>`).join('');
   await shot(page(`<div class="gridbg" style="height:630px;position:relative">${fan}<div style="position:absolute;left:790px;top:150px;width:360px"><p class="mono" style="font-size:19px;color:#D8492B">Trig &amp; Tarn</p><h1 style="font:600 58px/1.05 Fraunces;letter-spacing:-.02em;margin-top:18px">British hills, drawn from the ground up.</h1></div></div>`), 1200, 630, `${root}site/assets/og/home.jpg`); made++;

@@ -107,12 +107,12 @@
  },
  {
   "id": "t14",
-  "title": "Add tick-list posters (Munros, Wainwrights) once the hill database is reachable",
+  "title": "Add tick-list posters (Munros, Wainwrights)",
   "owner": "Assistant",
-  "status": "blocked",
+  "status": "built, owner check needed",
   "blocksLaunch": false,
-  "why": "Second-ranked opportunity (o02). Needs the Database of British and Irish Hills (CC BY 4.0). Its site (hill-bagging.co.uk) refuses automated downloads, so the owner would need to download the CSV by hand and add it to the repository.",
-  "updated": "2026-12-25"
+  "why": "Built and wired into the store on 2027-01-02: The Munros (282) and The Wainwrights (214) are products with their own pages, the same basket, checkout and download path and the same prices; the Munros are not offered at A4 because the names would be too small. The hill database's own site still refuses automated downloads, so names, heights and positions were read from the English Wikipedia lists, which reproduce that database (sources s51, s52); the coastline is Natural Earth (s53). Counts, height ranges and positions are machine-checked, and 17 hills agree with the shop's own catalogue. Before selling, the owner should: (1) decide whether to rely on the Wikipedia copy, whose text is CC BY-SA 4.0 (attribution is printed on the poster and the credits page; whether share-alike reaches a poster made from the list's facts is a legal question nobody here can settle), or download the CSV from hills-database.co.uk by hand (CC BY) and have the lists rebuilt from it; (2) note the Wainwrights table on Wikipedia is dated October 2018 and seven fells carry a different height elsewhere on the same page (recorded in catalog/lists/wainwrights.json); (3) include 'Munro' and 'Wainwright' in the trade mark search in t06; (4) see one on paper with the sample prints (t11), including whether pen takes on the paper.",
+  "updated": "2027-01-02"
  },
  {
   "id": "t15",

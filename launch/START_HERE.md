@@ -11,7 +11,7 @@ This folder is a ready-made set of digital products. Each one can be listed on a
 | 12 hill folders (`ben-nevis`, `yr-wyddfa`, `scafell-pike`, `helvellyn`, `catbells`, `pen-y-fan`, `ben-lomond`, `mam-tor`, `tryfan`, `blencathra`, `buachaille-etive-mor`, `suilven`) | One hill: 10 print-ready PDFs (2 drawings × 5 colourways) | £7 |
 | `national-three-peaks` | Ben Nevis, Scafell Pike, Yr Wyddfa: 30 PDFs | £15 |
 | `yorkshire-three-peaks` | Pen-y-ghent, Whernside, Ingleborough: 30 PDFs | £15 |
-| `munros`, `wainwrights` (if present) | Tick-list poster | see its `listing.txt` |
+| `munros`, `wainwrights` | Tick-list poster: every hill on the list with a circle to fill in, 5 colourways | £7 |
 
 In every product folder:
 
@@ -33,7 +33,7 @@ In every product folder:
 
 Fees are from a web search on 2 January 2027 of third-party summaries, not from the sites themselves. **Check each site's own pricing page before you sign up.**
 
-How to choose: Payhip or Gumroad cost nothing until something sells, which fits the no-spend rule. Etsy is the only one where strangers are already searching for "Ben Nevis print", but listing all 14 products would cost about £2.20, so that is your decision, not something to slip past the rule.
+How to choose: Payhip or Gumroad cost nothing until something sells, which fits the no-spend rule. Etsy is the only one where strangers are already searching for "Ben Nevis print", but listing all 16 products would cost about £2.50, so that is your decision, not something to slip past the rule.
 
 ### 2. Open the account (15 minutes)
 
@@ -41,13 +41,14 @@ You need an email address and, to be paid, your own bank or PayPal details. Nobo
 
 ### 3. List the products (about 5 minutes each)
 
-For each folder: new product → digital download → upload the zip → add the three pictures → paste title, price, description and tags from `listing.txt`. Start with `national-three-peaks` and `ben-nevis`.
+For each folder: new product → digital download → upload the zip → add the three pictures → paste title, price, description and tags from `listing.txt`. Start with `munros`, `wainwrights` and `national-three-peaks`: tick lists and the Three Peaks are what people already search for.
 
 On a phone, open the file on GitHub, tap the download button, then upload it from your Files app.
 
 ### 4. Before you press publish
 
 - **Name.** A web search found no shop or trade mark called "Trig & Tarn", but a web search is not a register search. Search "trig" and "tarn" on the UK IPO trade mark search first (free, 10 minutes). Details: `docs/OWNER_CHECKLIST.md`, step 2.
+- **The two tick lists.** Their hill data was read from English Wikipedia, which reproduces the Database of British and Irish Hills. Wikipedia's text is under a share-alike licence (CC BY-SA 4.0); the credit is printed on the poster, but whether share-alike reaches a poster made from a list of facts is a legal question that has not been settled here. The clean fix is to download the hill database's own file (CC BY) from hills-database.co.uk by hand and rebuild (`npm run lists`). Also search "Wainwright" and "Munro" on the UK IPO trade mark register before using them in a product title. If in doubt, list the hill prints first and hold these two back.
 - **Tax.** Tell HMRC if your trading income passes £1,000 in a tax year. Selling digital files to buyers in the EU can create VAT obligations from the first sale unless the platform acts as the seller of record and handles it; check how the platform you choose deals with this, or limit sales to the UK. This is not tax advice.
 - **Look at one file.** Open a PDF from a zip and, if you can, print one page at home. Nobody has seen these on paper yet.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outline each hill name in Fraunces (600 weight, display optical size) so thumbnails rendered through <img>
+"""Outline each hill and hill-list name in Fraunces (600 weight, display optical size) so thumbnails rendered through <img>
 show the brand typeface without embedding a font. Run after adding hills:  python3 scripts/outline-titles.py
 Needs: pip install fonttools brotli uharfbuzz  (all open source). Output: catalog/title-paths.json"""
 import json, io, os
@@ -18,7 +18,12 @@ face = hb.Face(data); hbfont = hb.Font(face)
 upem = face.upem; k = 1000 / upem
 glyphs = inst.getGlyphSet(); order = inst.getGlyphOrder()
 out = {}
-for peak in json.load(open(os.path.join(root, 'catalog/peaks.json'))):
+titles = json.load(open(os.path.join(root, 'catalog/peaks.json')))
+lists_dir = os.path.join(root, 'catalog/lists')  # tick-list posters are titled with the list's name
+if os.path.isdir(lists_dir):
+    for f in sorted(os.listdir(lists_dir)):
+        l = json.load(open(os.path.join(lists_dir, f))); titles.append({'slug': l['slug'], 'name': l['name']})
+for peak in titles:
     b = hb.Buffer(); b.add_str(peak['name']); b.guess_segment_properties()
     hb.shape(hbfont, b, {'kern': True, 'liga': True})
     x = 0; parts = []

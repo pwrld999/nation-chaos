@@ -8,6 +8,8 @@ import { recommendPrices, unitEconomics, viabilityModel, visitorsNeeded } from '
 import { draftReply } from './support.mjs';
 
 const cfg = catalog.config;
+const lists = catalog.lists || []; // tick-list posters: one fixed style each, and possibly fewer formats than a hill print
+const STYLE_NAMES = { ...STYLES, ...Object.fromEntries(lists.map(l => [l.style, 'Tick-list poster'])) };
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 const bad = (msg, status = 400) => json({ error: msg }, status);
 const now = () => new Date().toISOString();
@@ -53,9 +55,10 @@ async function track(env, visitor, e) {
 export function priceBasket(items) {
   if (!Array.isArray(items) || items.length === 0 || items.length > 20) throw new Error('Your basket is empty.');
   const lines = items.map(it => {
-    const product = catalog.products.find(p => p.slug === it.slug);
+    const list = lists.find(l => l.slug === it.slug), product = list || catalog.products.find(p => p.slug === it.slug);
     const format = cfg.formats.find(f => f.id === it.format);
-    if (!product || !format || !STYLES[it.style] || !COLOURWAYS[it.cw]) throw new Error('One of the items in your basket is no longer available.');
+    const styleOk = list ? it.style === list.style : Object.hasOwn(STYLES, it.style), formatOk = format && (!list || list.formats.includes(format.id));
+    if (!product || !formatOk || !styleOk || !Object.hasOwn(COLOURWAYS, it.cw)) throw new Error('One of the items in your basket is no longer available.');
     const qty = Math.floor(Number(it.qty));
     if (!(qty >= 1 && qty <= 10)) throw new Error('Quantity must be between 1 and 10.');
     return { slug: product.slug, name: product.name, style: it.style, cw: it.cw, format: format.id, formatName: format.name, personal: clean(it.personal, cfg.personalMax), qty, unit_p: format.price, cost_p: format.cost, ship: format.ship };
@@ -109,7 +112,7 @@ async function stripeCheckout(env, { ref, email, basket, orderUrl, origin }) {
     p.set(`line_items[${i}][quantity]`, String(l.qty));
     p.set(`line_items[${i}][price_data][currency]`, 'gbp');
     p.set(`line_items[${i}][price_data][unit_amount]`, String(l.unit_p));
-    p.set(`line_items[${i}][price_data][product_data][name]`, `${l.name} — ${STYLES[l.style]}, ${COLOURWAYS[l.cw].name}, ${l.formatName}`);
+    p.set(`line_items[${i}][price_data][product_data][name]`, `${l.name} — ${STYLE_NAMES[l.style]}, ${COLOURWAYS[l.cw].name}, ${l.formatName}`);
   });
   if (basket.shipping) {
     p.set('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
@@ -182,7 +185,8 @@ export async function masterSvg(request, env, line, { watermark }) {
   const personal = clean(line.personal, cfg.personalMax).replace(/&/g, '&amp;');
   svg = svg.replace(/(<text class="tt-personal"[^>]*>)[^<]*(<\/text>)/, `$1${personal}$2`);
   if (!watermark) svg = svg.replace(/<g data-tt="wm">.*?<\/g>/s, '');
-  const credit = '<desc>Drawn by Trig &amp; Tarn from Terrain Tiles (Mapzen, Registry of Open Data on AWS). United Kingdom terrain data © Environment Agency copyright and/or database right 2015, Open Government Licence v3.0. Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. SRTM terrain data courtesy of the U.S. Geological Survey. Not for navigation.</desc>';
+  const isList = lists.some(l => l.slug === line.slug);
+  const credit = isList ? '<desc>Drawn by Trig &amp; Tarn. Hill names, heights and positions from the Database of British and Irish Hills (Creative Commons Attribution), as reproduced on English Wikipedia (CC BY-SA 4.0). Coastline from Natural Earth (public domain). Not for navigation.</desc>' : '<desc>Drawn by Trig &amp; Tarn from Terrain Tiles (Mapzen, Registry of Open Data on AWS). United Kingdom terrain data © Environment Agency copyright and/or database right 2015, Open Government Licence v3.0. Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. SRTM terrain data courtesy of the U.S. Geological Survey. Not for navigation.</desc>';
   return svg.replace(/<style>/, `${credit}<style>${fontCss}`);
 }
 async function download(request, env, admin = false) {
@@ -302,13 +306,13 @@ async function admin(request, env, path) {
     const qa = Object.fromEntries((business.terrainCheck?.report || []).map(r => [r.slug, r]));
     return json({
       formats: cfg.formats.map(f => ({ ...f, ...unitEconomics(f, cfg) })), costStatus: cfg.costStatus, supplier: business.supplier,
-      products: catalog.products.map(p => {
+      products: [...catalog.products, ...lists].map(p => {
         const s = perf[p.slug] || { views: 0, adds: 0, orders: 0 };
         let advice = 'Keep';
         if (s.views >= 150 && s.orders === 0) advice = 'Review: seen often, never bought';
         else if (s.views >= 50 && s.orders / s.views >= 0.04) advice = 'Promote: converts well';
         else if (s.views < 10) advice = 'Not enough traffic to judge';
-        return { slug: p.slug, name: p.name, region: p.region, views: s.views, adds: s.adds, orders: s.orders, advice, qa: qa[p.slug]?.flag ?? 'unknown', demDiff: qa[p.slug]?.diff ?? null };
+        return { slug: p.slug, name: p.name, region: p.region, views: s.views, adds: s.adds, orders: s.orders, advice, qa: qa[p.slug]?.flag ?? (p.count ? (p.checked ? 'ok' : 'check list data') : 'unknown'), demDiff: qa[p.slug]?.diff ?? null };
       }),
     });
   }

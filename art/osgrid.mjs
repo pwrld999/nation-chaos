@@ -40,3 +40,17 @@ export function osGridRef(lat, lon, digits = 8) {
   const pad = v => String(Math.floor((v % 100000) / f)).padStart(d, '0');
   return { easting: Math.round(E), northing: Math.round(N), ref: `${letters} ${pad(E)} ${pad(N)}` };
 }
+
+const SQ = 'VWXYZQRSTULMNOPFGHJKABCDE'; // 500 km and 100 km square letters, south-west origin
+/** 'NN166712' -> {easting, northing} at the centre of the 100 m square. */
+export function parseGridRef(ref) {
+  const m = /^([A-Z])([A-Z])(\d+)$/.exec(ref.replace(/\s+/g, ''));
+  if (!m || m[3].length % 2) throw new Error(`bad grid reference: ${ref}`);
+  const a = SQ.indexOf(m[1]), b = SQ.indexOf(m[2]);
+  if (a < 0 || b < 0) throw new Error(`bad grid letters: ${ref}`);
+  const e500 = (a % 5) - 2, n500 = Math.floor(a / 5) - 1; // 'S' is the 500 km square at the grid's false origin
+  const d = m[3].length / 2, unit = 10 ** (5 - d);
+  const e = e500 * 500000 + (b % 5) * 100000 + Number(m[3].slice(0, d)) * unit + unit / 2;
+  const n = n500 * 500000 + Math.floor(b / 5) * 100000 + Number(m[3].slice(d)) * unit + unit / 2;
+  return { easting: e, northing: n };
+}

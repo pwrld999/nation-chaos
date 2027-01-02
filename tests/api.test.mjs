@@ -163,9 +163,53 @@ test('admin: pricing, catalogue and business endpoints respond with complete dat
   const p = await (await call(env, '/api/admin/pricing', { headers: admin })).json();
   assert.equal(p.recommendations.length, 4);
   const c = await (await call(env, '/api/admin/catalog', { headers: admin })).json();
-  assert.equal(c.products.length, 36); assert.ok(c.formats.every(f => typeof f.contribution === 'number'));
+  assert.equal(c.products.length, 38, '36 hill prints and 2 tick-list posters'); assert.ok(c.formats.every(f => typeof f.contribution === 'number'));
+  assert.deepEqual(c.products.filter(p => ['munros', 'wainwrights'].includes(p.slug)).map(p => p.qa), ['ok', 'ok'], 'list data checks passed at build');
   const b = await (await call(env, '/api/admin/business', { headers: admin })).json();
   assert.ok(b.opportunities.length >= 20 && b.scenarios.length === 3 && b.decisions.length > 0);
   assert.equal((await call(env, '/api/admin/export?table=users', { headers: admin })).status, 400);
   assert.equal((await call(env, '/api/nope')).status, 404);
+});
+
+test('tick-list posters: priced server-side, one fixed view, Munros not sold at A4, real artwork delivered', async () => {
+  const { readFileSync } = await import('node:fs');
+  const tick = (o = {}) => ({ slug: 'munros', style: 'ticklist', cw: 'moss', format: 'a3', personal: '282 to go', qty: 1, ...o });
+  const one = priceBasket([tick()]);
+  assert.deepEqual([one.subtotal, one.shipping, one.total, one.lines[0].name], [2600, 395, 2995, 'The Munros']);
+  assert.deepEqual([priceBasket([tick({ format: 'digital' })]).total, priceBasket([tick({ format: 'a2' })]).subtotal], [700, 3600], 'same prices as the hill prints');
+  assert.throws(() => priceBasket([tick({ format: 'a4' })]), /no longer available/, 'the Munros are not offered at A4');
+  assert.equal(priceBasket([tick({ slug: 'wainwrights', format: 'a4' })]).subtotal, 1800);
+  assert.throws(() => priceBasket([tick({ style: 'ridgeline' })]), /no longer available/, 'a list has no ridgeline view');
+  assert.throws(() => priceBasket([item({ style: 'ticklist' })]), /no longer available/, 'a hill has no tick-list view');
+  assert.throws(() => priceBasket([tick({ style: 'constructor' })])); assert.throws(() => priceBasket([tick({ cw: 'toString' })]));
+
+  // the delivered file is the built artwork, so serve dist/ as the asset store
+  const env = mkEnv({ ASSETS: { fetch: async url => { try { return new Response(readFileSync(root + 'dist' + new URL(url).pathname)); } catch { return new Response('', { status: 404 }); } } } });
+  let r = await call(env, '/api/orders', { method: 'POST', body: { items: [tick({ format: 'digital' }), item()], customer, agree: true } });
+  assert.equal(r.status, 200);
+  const { ref, redirect } = await r.json(), token = new URL(redirect).searchParams.get('t');
+  const o = await (await call(env, `/api/orders/${ref}?t=${token}`)).json();
+  assert.deepEqual(o.downloads, [0]); assert.equal(o.total_p, 700 + 2600 + 395);
+  assert.deepEqual([o.items[0].name, o.items[0].style, o.items[0].formatName], ['The Munros', 'ticklist', 'Digital download']);
+  r = await call(env, `/api/download?ref=${ref}&t=${token}&i=0`);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-disposition'), new RegExp(`filename="trig-and-tarn-munros-ticklist-${ref}\\.svg"`));
+  const svg = await r.text();
+  assert.ok(svg.includes('--tt-bg:#E6EADB'), 'colourway applied'); assert.ok(svg.includes('@font-face'), 'fonts embedded');
+  assert.match(svg, /<text class="tt-personal" data-tt="personal"[^>]*>282 to go<\/text>/);
+  assert.equal(svg.match(/<g class="tt-ticks">(.*?)<\/g>/)[1].match(/<circle /g).length, 282);
+  assert.match(svg, /<desc>[^<]*Database of British and Irish Hills[^<]*Wikipedia \(CC BY-SA 4\.0\)[^<]*Natural Earth[^<]*<\/desc>/, 'list credit, not the terrain credit');
+  assert.ok(!/<desc>[^<]*Environment Agency/.test(svg));
+  const hill = await (await call(env, `/api/admin/printfile?ref=${ref}&i=1`, { headers: admin })).text();
+  assert.match(hill, /<desc>[^<]*Environment Agency/, 'hill prints keep the terrain credit');
+
+  for (const [slug, n] of [['munros', 282], ['wainwrights', 214]]) {
+    const html = readFileSync(`${root}dist/prints/${slug}/index.html`, 'utf8');
+    assert.ok(html.includes('name="style" value="ticklist"') && html.includes(`${n} hills`) && html.includes('noindex, nofollow'), `${slug} page: fixed view, count, still hidden from search in test mode`);
+    assert.equal(html.includes('value="a4"'), slug === 'wainwrights');
+    assert.ok(readFileSync(`${root}dist/sitemap.xml`, 'utf8').includes(`/prints/${slug}/`));
+    assert.ok(readFileSync(`${root}dist/prints/index.html`, 'utf8').includes(`href="/prints/${slug}/"`), 'listed on the collection page');
+    assert.ok(readFileSync(`${root}dist/feeds/google-merchant.xml`, 'utf8').includes(`<g:id>TT-${slug}-a3</g:id>`));
+  }
+  assert.match(readFileSync(`${root}dist/credits/index.html`, 'utf8'), /Database of British and Irish Hills[\s\S]*Attribution-ShareAlike 4\.0/);
 });

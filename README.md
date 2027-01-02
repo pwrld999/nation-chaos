@@ -9,6 +9,8 @@ Prints of British hills, drawn by code from open elevation data. Sold as an inst
 | What | Where |
 |---|---|
 | Current state, approvals needed, how to resume | [PROGRESS.md](PROGRESS.md) |
+| **Fastest route to a first sale: 16 products ready to upload to a hosted storefront** | [launch/START_HERE.md](launch/START_HERE.md) |
+| Does the trading bot's breakout rule have an edge? Test on 50 years of currency data | [trading/REPORT.md](trading/REPORT.md) |
 | What only the owner can do, step by step | [docs/OWNER_CHECKLIST.md](docs/OWNER_CHECKLIST.md) |
 | Screenshots of the store and dashboard | `docs/screens/` |
 | Can it make £5,000 a month? The model and the costs | [docs/VIABILITY.md](docs/VIABILITY.md) |
@@ -24,9 +26,12 @@ Needs Node 22 or later. There are no npm dependencies to install.
 ```sh
 npm run build     # catalogue, artwork and pages -> dist/
 npm run dev       # store on http://localhost:8788, admin on /admin/ (token printed in the terminal)
-npm test          # 25 unit, API and automation tests
+npm test          # 31 unit, API and automation tests
 npm run e2e       # browser test of the whole purchase path (needs Playwright + Chromium)
 npm run weekly    # all monitors and reports, then a summary in reports/
+npm run pack      # listing pack for hosted storefronts -> launch/ (needs Playwright + Chromium)
+npm run lists     # re-read the Munro and Wainwright lists -> catalog/lists/
+npm run study     # trading edge study -> trading/REPORT.md (needs Python with pandas)
 ```
 
 ## How it fits together
@@ -42,7 +47,8 @@ browser ── site/assets/app.js ──> /api/*  = shared/api.mjs
 ```
 
 - **Artwork** (`art/`): elevation tiles are sampled into a grid per hill (`npm run terrain`, results committed in `catalog/terrain/`), then drawn as a ridgeline or contour poster in SVG. Colourway and the personal line are changed live in the browser.
-- **Storefront** (`site/`): home, filterable collection, 36 product pages, four area pages, basket, checkout, order page with downloads, help and policies, six guides. Mobile-first, no frameworks, self-hosted fonts.
+- **Tick-list posters** (`art/ticklist.mjs`, `catalog/lists/`): the Munros (282) and the Wainwrights (214), each hill with a circle to fill in, grouped by area, with a location sketch. Data from English Wikipedia's lists, which reproduce the Database of British and Irish Hills.
+- **Storefront** (`site/`): home, filterable collection, 36 hill pages and 2 tick-list pages, four area pages, basket, checkout, order page with downloads, help and policies, six guides. Mobile-first, no frameworks, self-hosted fonts.
 - **Orders** (`shared/api.mjs`, `migrations/`): server-side pricing, order status steps with an audit trail, token-protected order pages, digital delivery, Stripe Checkout and webhook verification (written and unit-tested, never run against Stripe).
 - **Admin** (`/admin/`): visitors and funnel, channels, orders to fulfil, support inbox with drafted replies, catalogue checks, price recommendations, viability model, research and task list.
 - **Analytics**: counted on the server with a daily-rotating hash. No cookies, no IP addresses stored, no third parties.
@@ -58,6 +64,7 @@ browser ── site/assets/app.js ──> /api/*  = shared/api.mjs
 | `support-digest.mjs` | Lists open messages with drafted replies | Send anything to a customer |
 | `content-gen.mjs` | Writes the calendar, video scripts, pin copy and community plan | Post anything |
 | `make-assets.mjs` | Renders share images, pins and draw-animation videos from the real artwork | Fake a photo of a physical print |
+| `listing-pack.mjs` | Builds customer zips, listing images and listing text for a hosted storefront | Publish or upload anything |
 | `fulfil.mjs` | Renders print-ready PDF/PNG and the supplier order payload | Contact the supplier |
 
 ## Deploying (needs the owner: creates accounts)

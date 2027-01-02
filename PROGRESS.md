@@ -1,10 +1,10 @@
 # Progress file
 
-Last updated: 2026-12-27. Read this first when resuming.
+Last updated: 2027-01-02. Read this first when resuming.
 
 ## One-paragraph state
 
-The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of British hills drawn by code from open elevation data, sold as a £7 digital download or a made-to-order print (A4 £18, A3 £26, A2 £36) through a UK print-on-demand partner. The store, order system, admin dashboard, automation and a month of marketing drafts are built and tested. **Nothing is public, no account has been created, no money has been spent and nothing has been sold.** Revenue and profit are £0.
+The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of British hills drawn by code from open elevation data, sold as a £7 digital download or a made-to-order print (A4 £18, A3 £26, A2 £36) through a UK print-on-demand partner. The store, order system, admin dashboard, automation and a month of marketing drafts are built and tested. Since 2027-01-02 there are also two tick-list posters (Munros, Wainwrights), a pack of 16 products ready to upload to a hosted storefront (`launch/`), and a test of the trading bot's breakout rule on 50 years of currency data (`trading/`). **Nothing is public, no account has been created, no money has been spent and nothing has been sold.** Revenue and profit are £0.
 
 ## Done and verified
 
@@ -12,11 +12,14 @@ The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of
 |---|---|---|
 | Market research | 25 opportunities scored against 47 cited sources; classic dropshipping ranked last | `npm run db report`; test asserts every evidence id resolves |
 | Brand and artwork | 36 hills × 2 views × 5 colourways, personal summit line | Rendered and inspected; elevation cross-check per hill |
-| Storefront | 58 pages: search and filters, 36 product pages, 4 area pages, basket, checkout, order page, downloads, help, policies, 6 guides | Browser test: 20 checks pass, 0 console errors, no sideways scroll at 360 px |
+| Storefront | 60 pages: search and filters, 36 product pages, 4 area pages, basket, checkout, order page, downloads, help, policies, 6 guides | Browser test: 22 checks pass, 0 console errors, no sideways scroll at 360 px |
 | Orders and payments | Test checkout end to end. Stripe code written, signature check unit-tested | API tests. **Never run against real Stripe** |
 | Admin dashboard | Funnel, channels, orders, support inbox with drafts, pricing, viability, research, tasks | Browser test |
 | Automation | Trend scan, competitor monitor, supply check, pricing, performance analysis, support digest, content generator, asset maker, fulfilment prep, weekly runner | 25 tests pass, including a seeded-store run |
 | Marketing drafts | 30-day calendar, 20 video scripts, 30 pins with copy, 2 generated videos, community and search plan | Generated and reviewed; unpublished |
+| Tick-list posters | The Munros (282) and the Wainwrights (214): poster renderer, product pages, same basket, checkout and download path. Munros not sold at A4 (names would be 1.9 mm) | Counts, height ranges and positions checked in tests; both posters rendered and inspected; a tick-list purchase is in the browser test. Data licence and trade marks need the owner's check (t14) |
+| Listing pack | `launch/`: 12 hills, 2 three-peaks bundles, 2 tick lists. Each has the customer zip of vector PDFs, three listing images and the text to paste; `launch/START_HERE.md` has the steps | Zips opened, PDFs checked (one A3 page, fonts embedded), listing images inspected. Not uploaded anywhere |
+| Trading edge study | `trading/REPORT.md`: 20-day breakout on seven major pairs lost money after costs from 2013 to 2026 (Sharpe -0.53; -0.28 before costs); walk-forward -0.34 | Real FRED data; one-day execution lag; results by era match the known history of currency trend following. Daily bars only: the bot's intraday stops and targets are not reproduced |
 | Share images | 37 images in `site/assets/og/` | Generated; referenced by pages |
 
 ## Not done, and why
@@ -28,10 +31,13 @@ The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of
 | Hill heights fully verified | 34 of 36 confirmed by web search against independent sources (`db/verification.json`). Left: Roseberry Topping (not found) and Stac Pollaidh (612 m or 613 m depending on source). Summit positions are checked against elevation data only. |
 | Anything on the owner's computer | No computer or folder is shared with this cloud session, so nothing can be run there. |
 | Supplier costs | Estimates only. No supplier account exists. |
-| Tick-list posters (second-ranked idea) | Needs the Database of British and Irish Hills, which could not be downloaded here. |
+| Tick-list data from the primary source | hills-database.co.uk and hill-bagging.co.uk refuse automated downloads, so the lists were read from English Wikipedia (CC BY-SA 4.0), which reproduces the database. A hand download of the database file (CC BY) and `npm run lists` would remove the share-alike question. The Wainwright table on Wikipedia is dated October 2018. |
+| The trading bot's own code | It is not in this repository (it is on the owner's Mac), so nothing in it was changed. Only the strategy was tested. |
 | Real photos or footage of a print | No print exists. Not simulated on purpose. |
 
 ## Waiting on the owner (nothing proceeds without these)
+
+**Shortest route to a first sale:** follow [launch/START_HERE.md](launch/START_HERE.md). It needs one storefront account and the name check, not the whole list below.
 
 1. **Approve the direction** (t01): hill prints, print-on-demand plus digital.
 2. **Cloudflare account and preview deploy** (t10): free; steps in README.
@@ -55,7 +61,7 @@ Next work that needs no approval, in order:
 
 1. Confirm the last two hill heights and all summit positions against an OS map (t09).
 2. Re-run `NODE_USE_ENV_PROXY=1 node automation/trend-scan.mjs` weekly; Wikipedia page views may work from another network.
-3. Tick-list posters (t14) once the hill database CSV has been downloaded by hand.
+3. Rebuild the tick lists from the hill database's own CSV once it has been downloaded by hand (t14); add Corbetts and the Welsh 3000s the same way.
 4. More hills, led by the trend scan and by "can you draw…" requests.
 
 ## Rules in force
@@ -72,3 +78,4 @@ Next work that needs no approval, in order:
 | 2026-12-25 | Network opened for Wikipedia, Wikimedia, Google Trends, hill-bagging.co.uk. Live trend scan run. 32 hill heights confirmed by search; Sgùrr Alasdair position corrected. |
 | 2026-12-27 | GitHub reconnected; all work pushed to `claude/gallant-mccarthy-miuwvb`. |
 | 2026-12-27 | Elevation-data licences read and credited on site and in files (t05 done). Three gift guides and four area pages added. Fixed sideways scroll on phone product pages and added a test for it. 34 of 36 heights confirmed. Owner checklist and screenshots written. |
+| 2027-01-02 | Tick-list posters for the Munros and Wainwrights added as products. Listing pack of 16 products for hosted storefronts. Trading edge study on FRED currency data. Pushed to `claude/sharp-darwin-jycejn`. |

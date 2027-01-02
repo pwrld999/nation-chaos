@@ -12,12 +12,13 @@
 //   node automation/listing-pack.mjs --all           every hill in the catalogue
 //   node automation/listing-pack.mjs --only ben-nevis,tryfan
 // Needs `npm run build` first (for the embedded fonts) and Playwright's Chromium.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { root, arg } from './lib.mjs';
 import { chromium } from '../tests/e2e/pw.mjs';
 import { renderPoster, posterFacts, COLOURWAYS, STYLES } from '../art/render.mjs';
 import { decodeGrid } from '../art/terrain.mjs';
+import { renderTickList, textSizeMm } from '../art/ticklist.mjs';
 
 const read = p => JSON.parse(readFileSync(root + p, 'utf8'));
 const cfg = read('catalog/config.json'), peaks = read('catalog/peaks.json');
@@ -103,7 +104,10 @@ GOOD TO KNOW
   return { title, desc, tags: tagsFor(peak), price: cfg.formats.find(f => f.id === 'digital').price };
 };
 
-const want = arg('only') ? arg('only').split(',') : arg('all') ? peaks.map(p => p.slug) : STARTER;
+const allLists = existsSync(root + 'catalog/lists') ? readdirSync(root + 'catalog/lists').filter(f => f.endsWith('.json')).sort().map(f => read(`catalog/lists/${f}`)) : [];
+const only = arg('only') ? arg('only').split(',') : null;
+const lists = only ? allLists.filter(l => only.includes(l.slug)) : allLists;
+const want = only ? only.filter(s => !allLists.some(l => l.slug === s)) : arg('all') ? peaks.map(p => p.slug) : STARTER;
 const bundles = arg('only') ? [] : BUNDLES;
 const needed = [...new Set([...want, ...bundles.flatMap(b => b.hills)])];
 const missing = needed.filter(s => !peaks.find(p => p.slug === s));
@@ -192,6 +196,56 @@ GOOD TO KNOW
   const tags = [...new Set([`${b.name} print`.toLowerCase(), 'three peaks gift', 'three peaks print', 'mountain wall art', 'hillwalking gift', 'gift for walkers', 'printable wall art', 'digital download', 'contour map art', 'topographic print', 'hiking gift', 'set of 3 prints', 'challenge gift'].filter(s => s.length <= 20))].slice(0, 13);
   writeFileSync(`${out}listing.txt`, `TITLE\n${title}\n\nPRICE\n${price(b.price)}\n\nTAGS\n${tags.join(', ')}\n\nDESCRIPTION\n${desc}\n`);
   rows.push({ slug: b.slug, file: `${b.slug}/${b.slug}.zip`, title, desc, tags, price: b.price });
+}
+
+// ---- tick-list posters: one sheet per list, in every colourway
+const LIST_CREDITS = `Drawn by ${brand}.
+Hill names, heights and positions: Database of British and Irish Hills (Creative Commons Attribution), as reproduced on English Wikipedia (CC BY-SA 4.0).
+Coastline: Natural Earth (public domain).
+Typefaces: Fraunces, Hanken Grotesk and IBM Plex Mono, SIL Open Font License.`;
+const listMaster = (l, cw) => renderTickList(l, { colourway: cw })
+  .replace(/<style>/, `<desc>${LIST_CREDITS.replace(/&/g, '&amp;').replace(/\n/g, ' ')} Not for navigation.</desc><style>${fontCss}`);
+for (const l of lists) {
+  const out = `${outRoot}${l.slug}/`; rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
+  const dir = `${tmp}${l.slug}/`; mkdirSync(dir, { recursive: true });
+  const files = [];
+  for (const cw of cwIds) { const name = `${l.slug}-tick-list-${cw}.pdf`; await pdf(listMaster(l, cw), dir + name); files.push(name); }
+  const mm = { A4: textSizeMm(l, 210), A3: textSizeMm(l, 297), A2: textSizeMm(l, 420) };
+  const smallest = Object.entries(mm).find(([, v]) => v >= 2.4)?.[0] || 'A2';   // below about 2.4 mm the names are too small to read comfortably
+  const sizeNote = `Hill names print ${Object.entries(mm).map(([k, v]) => `${v} mm tall at ${k}`).join(', ')}. Print at ${smallest} or larger.`;
+  writeFileSync(dir + 'READ-ME.txt', readme(`${l.name} tick list`, files).replace('PRINTING\n', `PRINTING\n  Size:         ${sizeNote}\n`)
+    .replace('so one file prints at A4 on a home printer or at A2 in a print shop.', `so a print shop can make it at ${smallest} or any larger A size.`)
+    .replace('ask for a matte or fine-art paper at A4, A3 or A2.', `ask for a matte paper you can write on, at ${smallest} or larger.`)
+    .replace(/Heights are exaggerated and fine detail is smoothed\. These are pictures/, 'This is a checklist with a small location sketch. It is a picture')
+    .replace(/DATA CREDITS\n[\s\S]*$/, `DATA CREDITS\n${LIST_CREDITS.split('\n').map(x => '  ' + x).join('\n')}\n`));
+  zip(`${out}${l.slug}.zip`, dir, [...files, 'READ-ME.txt']);
+  await shot(card([listMaster(l, 'ink')], 1), `${out}listing-1.jpg`, 1500, 2000);
+  await shot(card(cwIds.map(c => listMaster(l, c)), cwIds.length, `${cwIds.length} COLOURWAYS INCLUDED`), `${out}listing-2.jpg`, 2000, 860);
+  await shot(`<div style="width:100vw;height:100vh;overflow:hidden;background:#E9E4D8"><div style="width:108.7vw;margin:-60.9vw 0 0 -4.35vw">${listMaster(l, 'ink').replace('style="--tt-bg', 'style="width:100%;height:auto;display:block;--tt-bg')}</div></div>`, `${out}listing-3.jpg`, 2000, 1500);
+  const hills = l.groups.flatMap(g => g.hills), hi = Math.max(...hills.map(h => h.heightM)), lo = Math.min(...hills.map(h => h.heightM));
+  const short = l.name.replace(/^The /, ''), one = short.replace(/s$/, '');
+  const title = `${short} Tick List Poster | All ${l.count} ${short} Checklist | ${one} Bagging Chart | Printable Digital Download | Hillwalking Gift`;
+  const desc = `${l.name}: ${l.definition}. All ${l.count}, from ${Math.round(lo).toLocaleString('en-GB')} m to ${Math.round(hi).toLocaleString('en-GB')} m, each with a circle to fill in as you climb it, its height in metres, and a sketch map of where they are.
+
+This is an instant digital download. No physical item is posted.
+
+WHAT YOU GET
+One zip file with ${files.length} print-ready vector PDFs, one in each colourway (${cwIds.map(c => COLOURWAYS[c].name).join(', ')}), plus a read-me with printing notes.
+
+SIZE
+${sizeNote} The files are vector and in A-series proportions, so a print shop can make them any A size without cropping.
+
+GOOD TO KNOW
+- For personal use and gifts. Not for resale.
+- Use a pen that suits your paper: test it on a corner first.
+- Colours on paper differ a little from colours on a screen.
+- This is a checklist, not a map, and must not be used for navigation.
+- Hill data: Database of British and Irish Hills, via English Wikipedia (CC BY-SA 4.0), read on ${l.source.retrieved}. Lists are revised from time to time as hills are re-surveyed.`;
+  const tags = [...new Set([`${one} tick list`, `${one} poster`, `${one} bagging`, `${one} checklist`, `${one} chart`, `${short} print`, 'hillwalking gift', 'gift for walkers', 'printable wall art', 'digital download', 'hiking gift', `${l.country} print`, 'hill bagging'].map(x => x.toLowerCase()).filter(x => x.length <= 20))].slice(0, 13);
+  const pr = cfg.formats.find(f => f.id === 'digital').price;
+  writeFileSync(`${out}listing.txt`, `TITLE\n${title}\n\nPRICE\n${price(pr)}\n\nTAGS\n${tags.join(', ')}\n\nDESCRIPTION\n${desc}\n`);
+  rows.push({ slug: l.slug, file: `${l.slug}/${l.slug}.zip`, title, desc, tags, price: pr });
+  process.stdout.write(`  drew ${l.slug}\n`);
 }
 await browser.close();
 rmSync(tmp, { recursive: true, force: true });

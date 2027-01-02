@@ -116,7 +116,7 @@
       track('add_to_basket', { product: data.slug });
       const a = $('#added'); a.hidden = false;
     });
-    if (params.get('view') === 'contour') { form.elements.style.value = 'contour'; setStyle('contour'); }
+    if (data.kind !== 'list' && params.get('view') === 'contour') { form.elements.style.value = 'contour'; setStyle('contour'); }
     paint();
   }
 

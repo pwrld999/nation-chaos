@@ -298,5 +298,23 @@
   "title": "National Park Print Shop – A3 fine art giclée printing £7, Royal Mail Tracked 24 £4.95",
   "url": "https://nationalparkprintshop.com/products/a3-fine-art-giclee-printing",
   "quality": "retail price list of a UK printer, from search snippet; not a print-on-demand API supplier"
+ },
+ {
+  "id": "s51",
+  "title": "List of Munro mountains (English Wikipedia; table downloaded by its editors from the Database of British and Irish Hills on 16 October 2026)",
+  "url": "https://en.wikipedia.org/wiki/List_of_Munro_mountains",
+  "quality": "secondary copy of the hill database, read as wikitext on 2027-01-02; text licensed CC BY-SA 4.0; counts, heights and positions machine-checked, 10 hills cross-checked against the shop's own catalogue"
+ },
+ {
+  "id": "s52",
+  "title": "List of Wainwrights (English Wikipedia; table from the Database of British and Irish Hills, dated October 2018 on the page)",
+  "url": "https://en.wikipedia.org/wiki/List_of_Wainwrights",
+  "quality": "secondary copy of the hill database, read as wikitext on 2027-01-02; text licensed CC BY-SA 4.0; seven fells have a different height in the page's by-book list than in its table (recorded in catalog/lists/wainwrights.json)"
+ },
+ {
+  "id": "s53",
+  "title": "Natural Earth 1:10m Land (coastline for the tick-list location maps)",
+  "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+  "quality": "public-domain map data, downloaded from the project's GitHub repository on 2027-01-02"
  }
 ]

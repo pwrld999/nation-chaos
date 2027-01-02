@@ -110,10 +110,45 @@ try {
   assert.equal(nf.status(), 404); assert.ok(await p.locator('text=off the edge of the map').isVisible());
   ok('404 page is helpful');
 
+  // tick-list poster: one fixed view, fewer formats, same basket, checkout and download path
+  await p.goto(`${base}/prints/`, { waitUntil: 'networkidle' });
+  await p.click('a.card[href="/prints/munros/"]');
+  await p.waitForURL(/\/prints\/munros\/$/);
+  assert.equal(await p.locator('#poster .tt-ticks circle').count(), 282, 'one circle per Munro');
+  assert.equal(await p.locator('.formats input[value=a4]').count(), 0, 'A4 is not offered for 282 names');
+  assert.equal(await p.locator('.seg').count(), 0, 'no view switch on a tick list');
+  await p.click('.swatches label[title="Moss"]');
+  assert.equal((await p.locator('#poster svg').evaluate(el => el.style.getPropertyValue('--tt-bg'))).toUpperCase(), '#E6EADB');
+  await p.fill('#personal', '282 to go');
+  assert.equal(await p.locator('#poster [data-tt="personal"]').textContent(), '282 to go');
+  const spill = await p.locator('#poster svg').evaluate(svg => [...svg.querySelectorAll('.tt-names text, .tt-heads text, .tt-subs text, text.tt-mono, text.tt-alt')].filter(t => { const b = t.getBBox(); return b.x < 66 || b.x + b.width > 931; }).map(t => t.textContent));
+  assert.deepEqual(spill, [], 'no poster text runs past the margins with the real fonts loaded');
+  await p.click('.formats label:has-text("Digital download")');
+  assert.equal(await p.locator('#price').textContent(), '£7');
+  await p.screenshot({ path: shots + 'mobile-ticklist.png', fullPage: true });
+  await p.click('#buy button[type=submit]');
+  await p.waitForSelector('#added:not([hidden])');
+  await p.goto(`${base}/basket/`, { waitUntil: 'networkidle' });
+  assert.match(await p.locator('.line').first().textContent(), /The Munros[\s\S]*Tick-list poster · Moss · Digital download/);
+  await p.click('a[href="/checkout/"]');
+  await p.waitForSelector('#checkout-summary .line');
+  assert.ok(await p.locator('#address-fields').isHidden(), 'a download needs no address');
+  await p.fill('#c-email', 'sam@example.com'); await p.fill('#c-name', 'Sam Walker'); await p.check('input[name=agree]');
+  await p.click('#place-order');
+  await p.waitForURL(/\/order\/\?ref=TT-/);
+  await p.waitForSelector('.status-pill');
+  const [tl] = await Promise.all([p.waitForEvent('download'), p.click('a:has-text("Download vector file")')]);
+  assert.match(tl.suggestedFilename(), /^trig-and-tarn-munros-ticklist-TT-.*\.svg$/);
+  ok('tick-list poster: 282 circles, no A4, recolours, personal line, bought and downloaded as a vector file');
+  await p.goto(`${base}/prints/wainwrights/`, { waitUntil: 'networkidle' });
+  assert.equal(await p.locator('#poster .tt-ticks circle').count(), 214);
+  assert.equal(await p.locator('.formats input[value=a4]').count(), 1);
+  ok('Wainwrights poster: 214 circles, all four formats');
+
   // every page type at phone width, in a plain (non-emulated) narrow window, where stray wide elements show up as sideways scroll
   const narrow = await browser.newContext({ viewport: { width: 360, height: 780 }, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36' });
   const n = await narrow.newPage(); watch(n);
-  for (const path of ['/', '/prints/', '/prints/helvellyn/', '/prints/buachaille-etive-mor/', '/basket/', '/checkout/', '/help/', '/guides/gifts-for-munro-baggers/', '/guides/hill-lists-explained/', '/areas/lake-district/', '/delivery-returns/', '/credits/']) {
+  for (const path of ['/', '/prints/', '/prints/helvellyn/', '/prints/buachaille-etive-mor/', '/prints/munros/', '/prints/wainwrights/', '/basket/', '/checkout/', '/help/', '/guides/gifts-for-munro-baggers/', '/guides/hill-lists-explained/', '/areas/lake-district/', '/delivery-returns/', '/credits/']) {
     await n.goto(base + path, { waitUntil: 'networkidle' });
     const over = await n.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert.ok(over <= 0, `${path} scrolls sideways by ${over}px at 360px wide`);
@@ -131,7 +166,7 @@ try {
   // ---------- owner on a laptop ----------
   const desk = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const a = await desk.newPage(); watch(a);
-  for (const [path, name] of [['/', 'desktop-home'], ['/prints/', 'desktop-collection'], ['/prints/an-teallach/?view=contour', 'desktop-product'], ['/guides/how-the-prints-are-drawn/', 'desktop-guide']]) {
+  for (const [path, name] of [['/', 'desktop-home'], ['/prints/', 'desktop-collection'], ['/prints/an-teallach/?view=contour', 'desktop-product'], ['/prints/wainwrights/', 'desktop-ticklist'], ['/guides/how-the-prints-are-drawn/', 'desktop-guide']]) {
     await a.goto(base + path, { waitUntil: 'networkidle' });
     await a.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } window.scrollTo(0, 0); });
     await a.waitForLoadState('networkidle');
