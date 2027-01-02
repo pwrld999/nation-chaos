@@ -21,6 +21,7 @@ The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of
 | Listing pack | `launch/`: 12 hills, 2 three-peaks bundles, 2 tick lists. Each has the customer zip of vector PDFs, three listing images and the text to paste; `launch/START_HERE.md` has the steps | Zips opened, PDFs checked (one A3 page, fonts embedded), listing images inspected. Not uploaded anywhere |
 | Trading edge study | `trading/REPORT.md`: 20-day breakout on seven major pairs lost money after costs from 2013 to 2026 (Sharpe -0.53; -0.28 before costs); walk-forward -0.34 | Real FRED data; one-day execution lag; results by era match the known history of currency trend following. Daily bars only: the bot's intraday stops and targets are not reproduced |
 | Slow trend rule for the bot | `trading/TREND_REPORT.md`: average of 50, 100 and 200-day breakouts across 11 currency pairs, 2 crude oils and 2 share indices: Sharpe 0.20 after costs for 2013 to 2026 (95% range -0.41 to 0.78). `trading/strategy/slow_trend.py` is the rule as a standalone module; `trading/HANDOFF.md` says how to fit it to the bot | Rule fixed before results were seen and run once. 20 module tests pass, including agreement with the research code on real data. Not yet in the bot: its code is in another session, waiting for the owner to approve pushing it to `pwrld999/quantedge` |
+| Trading bot changes | Repository `quantedge`, branch `claude/slow-trend-strategy`: slow trend strategy on daily bars, an exit when the signal turns, and a fix for entries on signals that were hours old. Off by default, demo only, refused on a live account. `trading/BOT_RULE_REPORT.md` tests the rule as the bot trades it | 20 new tests; bot's backend suite: 2,171 passed, 103 skipped (missing data files and network); detector matched the research code on 73,756 real daily bars. Never run against a real broker; the MT5 side is unchanged and still uncompiled |
 | Share images | 37 images in `site/assets/og/` | Generated; referenced by pages |
 
 ## Not done, and why
@@ -33,7 +34,7 @@ The business chosen after scoring 25 opportunities is **Trig & Tarn**: prints of
 | Anything on the owner's computer | No computer or folder is shared with this cloud session, so nothing can be run there. |
 | Supplier costs | Estimates only. No supplier account exists. |
 | Tick-list data from the primary source | hills-database.co.uk and hill-bagging.co.uk refuse automated downloads, so the lists were read from English Wikipedia (CC BY-SA 4.0), which reproduces the database. A hand download of the database file (CC BY) and `npm run lists` would remove the share-alike question. The Wainwright table on Wikipedia is dated October 2018. |
-| The trading bot's own code | It is not in this repository (it is on the owner's Mac), so nothing in it was changed. Only the strategy was tested. |
+| A trading strategy that makes money | None found. The bot's shipped rule loses after costs; the slow trend rule as the bot trades it tests at about zero (Sharpe -0.05, 95% range -0.59 to 0.49). The bot stays on a demo account. |
 | Real photos or footage of a print | No print exists. Not simulated on purpose. |
 
 ## Waiting on the owner (nothing proceeds without these)
@@ -81,3 +82,4 @@ Next work that needs no approval, in order:
 | 2026-12-27 | Elevation-data licences read and credited on site and in files (t05 done). Three gift guides and four area pages added. Fixed sideways scroll on phone product pages and added a test for it. 34 of 36 heights confirmed. Owner checklist and screenshots written. |
 | 2027-01-02 | Tick-list posters for the Munros and Wainwrights added as products. Listing pack of 16 products for hosted storefronts. Trading edge study on FRED currency data. Pushed to `claude/sharp-darwin-jycejn`. |
 | 2027-01-02 | Private repos `quantedge`, `landlordos` and `adforge` created at the owner's request; their sessions were told. Multi-market trend test, strategy module with tests, and hand-off note added under `trading/`. |
+| 2027-01-02 | Trading bot: slow trend strategy, signal exit and a stale-entry fix pushed to `quantedge` branch `claude/slow-trend-strategy` (commit 22fff4a). `trading/bot_rule_check.py` tests the rule as the bot trades it: about zero, no edge. |

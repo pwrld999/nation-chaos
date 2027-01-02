@@ -11,7 +11,7 @@ Prints of British hills, drawn by code from open elevation data. Sold as an inst
 | Current state, approvals needed, how to resume | [PROGRESS.md](PROGRESS.md) |
 | **Fastest route to a first sale: 16 products ready to upload to a hosted storefront** | [launch/START_HERE.md](launch/START_HERE.md) |
 | Does the trading bot's breakout rule have an edge? Test on 50 years of currency data | [trading/REPORT.md](trading/REPORT.md) |
-| A slower rule across currencies, oil and indices; a tested strategy module and how to move it into the bot | [trading/TREND_REPORT.md](trading/TREND_REPORT.md), [trading/HANDOFF.md](trading/HANDOFF.md) |
+| A slower rule across currencies, oil and indices; the same rule as the bot trades it; what was built in the bot | [trading/TREND_REPORT.md](trading/TREND_REPORT.md), [trading/BOT_RULE_REPORT.md](trading/BOT_RULE_REPORT.md), [trading/HANDOFF.md](trading/HANDOFF.md) |
 | What only the owner can do, step by step | [docs/OWNER_CHECKLIST.md](docs/OWNER_CHECKLIST.md) |
 | Screenshots of the store and dashboard | `docs/screens/` |
 | Can it make £5,000 a month? The model and the costs | [docs/VIABILITY.md](docs/VIABILITY.md) |
